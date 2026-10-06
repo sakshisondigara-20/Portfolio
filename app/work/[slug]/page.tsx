@@ -55,6 +55,7 @@ export default async function WorkProjectPage({ params }: WorkPageProps) {
   }
 
   const nextProject = getNextProject(project.slug);
+  const detailTitleLines = project.detailTitleLines ?? [project.title];
   const metaItems = [
     { label: "Role", value: project.role },
     { label: "Period", value: project.period },
@@ -75,7 +76,11 @@ export default async function WorkProjectPage({ params }: WorkPageProps) {
       <article className="work-detail">
         <header className="work-detail__masthead">
           <p className="work-detail__eyebrow">CASE STUDY</p>
-          <h1>{project.title}</h1>
+          <h1 aria-label={project.title}>
+            {detailTitleLines.map((line) => (
+              <span key={line}>{line}</span>
+            ))}
+          </h1>
           <p>{project.summary}</p>
         </header>
 

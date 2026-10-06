@@ -32,6 +32,7 @@ export type ProjectSection = {
 export type Project = {
   slug: string;
   title: string;
+  detailTitleLines?: string[];
   tone: string;
   image: string;
   imageAlt: string;

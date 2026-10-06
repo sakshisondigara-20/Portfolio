@@ -796,6 +796,7 @@ a {
 
 .project-card__content {
   display: grid;
+  min-width: 0;
   align-content: space-between;
   gap: 2rem;
   padding: clamp(1rem, 2.5vw, 2rem);
@@ -805,23 +806,33 @@ a {
   display: grid;
   grid-template-columns: minmax(7rem, 0.24fr) minmax(0, 1fr);
   gap: clamp(1rem, 2vw, 2rem);
+  min-width: 0;
 }
 
 .project-card__title {
+  min-width: 0;
   margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.project-card__textgroup {
+  min-width: 0;
 }
 
 .project-card__textgroup h3 {
   max-width: 48rem;
   margin: 0;
+  overflow-wrap: anywhere;
   font-size: clamp(1.45rem, 3vw, 3.15rem);
   font-weight: 850;
   line-height: 1;
+  text-wrap: balance;
 }
 
 .project-card__textgroup p {
   max-width: 50rem;
   margin: 1rem 0 0;
+  overflow-wrap: anywhere;
   line-height: 1.55;
 }
 
@@ -864,9 +875,11 @@ a {
 .project-card__tags span,
 .timeline__chips span,
 .skill-group span {
+  max-width: 100%;
   border: 1px solid var(--faint);
   border-radius: 999px;
   padding: 0.45rem 0.7rem;
+  overflow-wrap: anywhere;
   font-size: 0.74rem;
   font-weight: 800;
   line-height: 1;
@@ -878,6 +891,7 @@ a {
   gap: 0.35rem;
   font-size: 0.85rem;
   font-weight: 900;
+  white-space: nowrap;
 }
 
 .project-card__cta svg {
@@ -1270,12 +1284,21 @@ a {
 }
 
 .work-detail__masthead h1 {
+  width: 100%;
+  max-width: 100%;
   margin: 0;
-  font-size: clamp(4rem, 15vw, 17rem);
+  font-size: clamp(3.5rem, 12vw, 13.75rem);
   font-weight: 950;
   letter-spacing: 0;
   line-height: 0.76;
   text-transform: uppercase;
+  overflow-wrap: normal;
+  text-wrap: balance;
+}
+
+.work-detail__masthead h1 span {
+  display: block;
+  max-width: 100%;
   overflow-wrap: anywhere;
 }
 
@@ -1975,6 +1998,10 @@ a {
     margin-left: 0;
   }
 
+  .work-detail__masthead h1 {
+    font-size: clamp(3.1rem, 13vw, 7.5rem);
+  }
+
   .work-section {
     grid-template-columns: 1fr;
   }
@@ -2072,7 +2099,7 @@ a {
   }
 
   .work-detail__masthead h1 {
-    font-size: clamp(3rem, 17vw, 5.75rem);
+    font-size: clamp(2.8rem, 15vw, 5rem);
   }
 
   .work-detail__hero {

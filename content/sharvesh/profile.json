@@ -49,6 +49,7 @@
       {
         "slug": "scale2world",
         "title": "Scale2World",
+        "detailTitleLines": ["Scale2", "World"],
         "tone": "telecom",
         "image": "/projects/scale2world.png",
         "imageAlt": "Scale2World communication platform interface",
@@ -114,6 +115,7 @@
       {
         "slug": "pms-easy",
         "title": "PMS EASY",
+        "detailTitleLines": ["PMS", "EASY"],
         "tone": "operations",
         "image": "/projects/pms-easy.png",
         "imageAlt": "PMS EASY hotel property management interface",
@@ -179,6 +181,7 @@
       {
         "slug": "introspect",
         "title": "Introspect",
+        "detailTitleLines": ["Intro", "spect"],
         "tone": "intelligence",
         "image": "/projects/introspect.webp",
         "imageAlt": "Introspect code intelligence and tenant context interface",
@@ -244,6 +247,7 @@
       {
         "slug": "crypt-server",
         "title": "Crypt-Server",
+        "detailTitleLines": ["Crypt", "Server"],
         "tone": "systems",
         "image": "/projects/crypt-server.webp",
         "imageAlt": "Crypt-Server Linux networking and HTTP server visual",
