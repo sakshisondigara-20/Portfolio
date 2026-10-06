@@ -116,29 +116,33 @@ export default function Home() {
         <div className="hero__stack">
           <p className="hero__intro">Hi, I&apos;m</p>
           <h1 id="hero-title" className="hero__title" aria-label="Sharvesh Singh">
-            <span className="hero__title-line hero__title-line--top">
-              SHARVESH
+            <span className="hero__title-mask hero__title-mask--top">
+              <span className="hero__title-line hero__title-line--top">
+                SHARVESH
+              </span>
             </span>
-            <span className="hero__title-row">
-              <span className="hero__title-side hero__title-side--left">SIN</span>
-              <a
-                href="/about"
-                className="hero__portrait"
-                aria-label="Read about Sharvesh Singh"
-                data-cursor-label="FIND OUT"
-              >
-                <span className="hero__portrait-zoom" aria-hidden="true">
-                  <Image
-                    className="hero__portrait-image"
-                    src="/name/sharvesh-silhouette.png"
-                    alt=""
-                    fill
-                    priority
-                    sizes="(max-width: 620px) 42vw, 34vw"
-                  />
-                </span>
-              </a>
-              <span className="hero__title-side hero__title-side--right">GH</span>
+            <span className="hero__title-mask hero__title-mask--row">
+              <span className="hero__title-row">
+                <span className="hero__title-side hero__title-side--left">SIN</span>
+                <a
+                  href="/about"
+                  className="hero__portrait"
+                  aria-label="Read about Sharvesh Singh"
+                  data-cursor-label="FIND OUT"
+                >
+                  <span className="hero__portrait-zoom" aria-hidden="true">
+                    <Image
+                      className="hero__portrait-image"
+                      src="/name/sharvesh-silhouette.png"
+                      alt=""
+                      fill
+                      priority
+                      sizes="(max-width: 620px) 42vw, 34vw"
+                    />
+                  </span>
+                </a>
+                <span className="hero__title-side hero__title-side--right">GH</span>
+              </span>
             </span>
           </h1>
 
@@ -157,11 +161,14 @@ export default function Home() {
         </div>
 
         <div className="hero__bottom">
-          <p className="hero__copy">
-            Backend-leaning full-stack engineer building high-throughput telecom,
-            AI/code intelligence, automation, and CMS products.
-          </p>
+          <div className="hero__copy-mask">
+            <p className="hero__copy">
+              Backend-leaning full-stack engineer building high-throughput telecom,
+              AI/code intelligence, automation, and CMS products.
+            </p>
+          </div>
         </div>
+        <span className="hero__curtain" aria-hidden="true" />
       </section>
 
       <section id="work" className="section section--work">
