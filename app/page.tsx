@@ -1,69 +1,180 @@
-import Image from "next/image";
+import CursorEffects from "./cursor-effects";
+
+const navLinks = [
+  { label: "ABOUT", href: "#about" },
+  { label: "CONTACT ME", href: "#contact" },
+  { label: "RESUME", href: "#experience" },
+];
+
+const projects = [
+  {
+    title: "PORTFOLIO",
+    headline: "A cinematic landing page built with Next.js",
+    description:
+      "A bold first fold with oversized typography, responsive motion, and a visual system ready for real work samples.",
+    meta: ["NEXT.JS", "RESPONSIVE UI"],
+  },
+  {
+    title: "DASHBOARD",
+    headline: "Clean product surfaces for complex workflows",
+    description:
+      "Focused layouts, clear hierarchy, and interaction states designed for fast scanning and daily use.",
+    meta: ["REACT", "UX SYSTEMS"],
+  },
+  {
+    title: "WEB APP",
+    headline: "Fast interfaces with polished front-end details",
+    description:
+      "Reusable sections, strong spacing, and small motion touches that make a page feel deliberate.",
+    meta: ["TYPESCRIPT", "ANIMATION"],
+  },
+];
+
+const experience = [
+  {
+    role: "Next.js Developer",
+    period: "2026",
+    description:
+      "Building polished, responsive web experiences with React, TypeScript, and modern front-end tooling.",
+  },
+  {
+    role: "Frontend Engineer",
+    period: "2025",
+    description:
+      "Creating component-driven interfaces with performance, accessibility, and visual craft in mind.",
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <main className="portfolio">
+      <CursorEffects />
+
+      <section className="hero" aria-labelledby="hero-title">
+        <div className="hero__background" aria-hidden="true">
+          <span className="hero__grain" />
+          <span className="hero__flare hero__flare--left" />
+          <span className="hero__flare hero__flare--right" />
+        </div>
+
+        <div className="hero__stack">
+          <p className="hero__intro">Hi, I&apos;m</p>
+
+          <h1 id="hero-title" className="hero__title" aria-label="Sharvesh Singh">
+            <span className="hero__title-line hero__title-line--top">
+              SHARVESH
+            </span>
+            <span className="hero__title-row">
+              <span className="hero__title-side hero__title-side--left">SIN</span>
+              <a
+                href="#about"
+                className="hero__portrait"
+                aria-label="Read about Sharvesh Singh"
+                data-cursor-label="FIND OUT"
+              >
+                <span className="hero__portrait-figure" aria-hidden="true">
+                  <span className="hero__portrait-head" />
+                  <span className="hero__portrait-body" />
+                </span>
+                <span className="hero__portrait-mark" aria-hidden="true" />
+              </a>
+              <span className="hero__title-side hero__title-side--right">GH</span>
+            </span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+
+          <nav className="hero__nav" aria-label="Primary navigation">
+            {navLinks.map((link) => (
+              <a key={link.label} href={link.href}>
+                {link.label}
+              </a>
+            ))}
+          </nav>
+        </div>
+
+        <p className="hero__copy">
+          I&apos;m a Next.js developer, crafting effortless web experiences
+          across frontend and product with clean interactions.
+        </p>
+      </section>
+
+      <section id="about" className="section section--intro">
+        <p className="section__eyebrow">ABOUT</p>
+        <div className="section__body">
+          <h2>I build interfaces that feel sharp, calm, and easy to use.</h2>
+          <p>
+            This homepage is set up as a strong first impression for a developer
+            portfolio: cinematic on entry, structured below, and ready for your
+            real project details, resume, and contact links.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
+      </section>
+
+      <section id="work" className="section section--work">
+        <div className="section__heading">
+          <h2>
+            FEATURED
+            <br />
+            WORK
+          </h2>
+          <p>
+            Selected placeholders for the projects you can swap in once your case
+            studies are ready.
+          </p>
+        </div>
+
+        <div className="project-list">
+          {projects.map((project) => (
+            <article className="project-card" key={project.title}>
+              <div className="project-card__media" aria-hidden="true">
+                <span />
+              </div>
+              <div className="project-card__content">
+                <p className="project-card__title">{project.title}</p>
+                <div>
+                  <h3>{project.headline}</h3>
+                  <p>{project.description}</p>
+                </div>
+                <div className="project-card__footer">
+                  <div>
+                    {project.meta.map((item) => (
+                      <span key={item}>{item}</span>
+                    ))}
+                  </div>
+                  <a href="#contact">SEE MORE</a>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="experience" className="section section--split">
+        <h2>EXPERIENCE</h2>
+        <div className="timeline">
+          {experience.map((item) => (
+            <article className="timeline__item" key={item.role}>
+              <div>
+                <h3>{item.role}</h3>
+                <p>{item.description}</p>
+              </div>
+              <span>{item.period}</span>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <footer id="contact" className="footer">
+        <p>Available for thoughtful web projects.</p>
+        <div>
+          <a href="mailto:hello@example.com">EMAIL</a>
+          <a href="https://www.linkedin.com" target="_blank" rel="noreferrer">
+            LINKEDIN
           </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
+          <a href="https://github.com" target="_blank" rel="noreferrer">
+            GITHUB
           </a>
         </div>
-      </main>
-    </div>
+      </footer>
+    </main>
   );
 }
