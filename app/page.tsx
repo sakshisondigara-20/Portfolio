@@ -58,8 +58,6 @@ export default function Home() {
         </div>
 
         <div className="hero__stack">
-          <p className="hero__intro">Hi, I&apos;m</p>
-
           <h1 id="hero-title" className="hero__title" aria-label="Sharvesh Singh">
             <span className="hero__title-line hero__title-line--top">
               SHARVESH
