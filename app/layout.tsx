@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist_Mono, Montserrat } from "next/font/google";
+import { activeProfile } from "./content";
 import CursorEffects from "./cursor-effects";
 import "./globals.css";
 
@@ -15,9 +16,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Sharvesh Singh | Portfolio",
-  description:
-    "I build systems that move fast, scale hard, and make complex things feel simple.",
+  title: activeProfile.metadata.title,
+  description: activeProfile.metadata.description,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

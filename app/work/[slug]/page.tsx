@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { activeProfile } from "../../content";
 import { getNextProject, getProject, projects } from "../projects";
 
 type WorkPageProps = {
@@ -9,6 +10,8 @@ type WorkPageProps = {
     slug: string;
   }>;
 };
+
+export const dynamicParams = false;
 
 function ArrowIcon() {
   return (
@@ -33,12 +36,12 @@ export async function generateMetadata({
 
   if (!project) {
     return {
-      title: "Project | Sharvesh Singh",
+      title: `Project | ${activeProfile.name}`,
     };
   }
 
   return {
-    title: `${project.title} | Sharvesh Singh`,
+    title: `${project.title} | ${activeProfile.name}`,
     description: project.headline,
   };
 }

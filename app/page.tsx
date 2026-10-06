@@ -1,52 +1,53 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { CSSProperties } from "react";
+import { activeProfile } from "./content";
 import { projects } from "./work/projects";
 
-const linkedInUrl = "https://linkedin.com/in/sharvesh-singh-b507ba231/";
-
-const navLinks = [
-  { label: "ABOUT", href: "/about" },
-  { label: "CONTACT ME", href: "/contact" },
-  { label: "RESUME", href: "/sharvesh-resume.pdf", external: true },
-];
-
-const experience = [
-  {
-    company: "Scalix Enterprise Solution LLP",
-    period: "Jul 2025 - Present",
-    role: "Full-stack Developer",
-    description:
-      "Building high-throughput telecom, CMS, AI assistant, and automation products across backend systems, dashboards, APIs, analytics, and operational tooling.",
-    highlights: ["Scale2World", "Dytext CMS", "Blend AI assistant", "n8n custom node"],
-  },
-  {
-    company: "Aspiring Celebrations Pvt. Ltd.",
-    period: "Jul 2024 - Jan 2025",
-    role: "Web Development Intern",
-    description:
-      "Built PMS EASY for property operations, bringing booking, availability, OTA workflows, and live inventory sync into a clearer web platform.",
-    highlights: ["PMS EASY", "PHP", "phpMyAdmin", "OTA workflows"],
-  },
-  {
-    company: "ShubhChintak Technology",
-    period: "Jun 2023 - Jan 2024",
-    role: "React Native Intern",
-    description:
-      "Worked on the UI layer of a mobile application in React Native, shaping reusable screens and interaction patterns for account and transaction flows.",
-    highlights: ["React Native", "Redux.js", "Mobile UI", "Reusable screens"],
-  },
-];
-
-const contactLinks = [
-  { label: "LINKEDIN", href: linkedInUrl, external: true },
-  { label: "GITHUB", href: "https://github.com/ss6239620", external: true },
-  { label: "EMAIL", href: "mailto:sharveshsingh588@gmail.com" },
-];
+type HeroStyle = CSSProperties & {
+  "--hero-last-name": string;
+  "--hero-title-font-size"?: string;
+  "--hero-title-row-font-size"?: string;
+  "--hero-title-top-scale"?: string;
+  "--hero-title-row-scale"?: string;
+  "--hero-title-left-width"?: string;
+  "--hero-title-right-width"?: string;
+  "--hero-portrait-flex"?: string;
+  "--hero-portrait-height"?: string;
+  "--hero-title-font-size-tablet"?: string;
+  "--hero-title-row-font-size-tablet"?: string;
+  "--hero-title-grid-tablet"?: string;
+  "--hero-title-font-size-mobile"?: string;
+  "--hero-title-row-font-size-mobile"?: string;
+  "--hero-title-grid-mobile"?: string;
+  "--hero-portrait-height-mobile"?: string;
+};
 
 export default function Home() {
+  const profile = activeProfile;
+  const heroLayout = profile.hero.layout;
+  const heroStyle: HeroStyle = {
+    "--hero-last-name": JSON.stringify(profile.hero.lastName.full),
+    "--hero-title-font-size": heroLayout?.titleFontSize,
+    "--hero-title-row-font-size": heroLayout?.titleRowFontSize,
+    "--hero-title-top-scale": heroLayout?.titleTopScale,
+    "--hero-title-row-scale": heroLayout?.titleRowScale,
+    "--hero-title-left-width": heroLayout?.titleLeftWidth,
+    "--hero-title-right-width": heroLayout?.titleRightWidth,
+    "--hero-portrait-flex": heroLayout?.portraitFlex,
+    "--hero-portrait-height": heroLayout?.portraitHeight,
+    "--hero-title-font-size-tablet": heroLayout?.tabletTitleFontSize,
+    "--hero-title-row-font-size-tablet": heroLayout?.tabletTitleRowFontSize,
+    "--hero-title-grid-tablet": heroLayout?.tabletTitleGrid,
+    "--hero-title-font-size-mobile": heroLayout?.mobileTitleFontSize,
+    "--hero-title-row-font-size-mobile": heroLayout?.mobileTitleRowFontSize,
+    "--hero-title-grid-mobile": heroLayout?.mobileTitleGrid,
+    "--hero-portrait-height-mobile": heroLayout?.mobilePortraitHeight,
+  };
+
   return (
     <main className="portfolio">
-      <section className="hero" aria-labelledby="hero-title">
+      <section className="hero" aria-labelledby="hero-title" style={heroStyle}>
         <div className="hero__background" aria-hidden="true">
           <span className="hero__grain" />
           <span className="hero__flare hero__flare--left" />
@@ -54,40 +55,44 @@ export default function Home() {
         </div>
 
         <div className="hero__stack">
-          <p className="hero__intro">Hi, I&apos;m</p>
-          <h1 id="hero-title" className="hero__title" aria-label="Sharvesh Singh">
+          <p className="hero__intro">{profile.hero.intro}</p>
+          <h1 id="hero-title" className="hero__title" aria-label={profile.name}>
             <span className="hero__title-mask hero__title-mask--top">
               <span className="hero__title-line hero__title-line--top">
-                SHARVESH
+                {profile.hero.firstName}
               </span>
             </span>
             <span className="hero__title-mask hero__title-mask--row">
               <span className="hero__title-row">
-                <span className="hero__title-side hero__title-side--left">SIN</span>
+                <span className="hero__title-side hero__title-side--left">
+                  {profile.hero.lastName.left}
+                </span>
                 <a
                   href="/about"
                   className="hero__portrait"
-                  aria-label="Read about Sharvesh Singh"
-                  data-cursor-label="FIND OUT"
+                  aria-label={`Read about ${profile.name}`}
+                  data-cursor-label={profile.hero.portraitCursorLabel}
                 >
                   <span className="hero__portrait-zoom" aria-hidden="true">
                     <Image
                       className="hero__portrait-image"
-                      src="/name/sharvesh-silhouette.png"
-                      alt=""
+                      src={profile.hero.portrait.src}
+                      alt={profile.hero.portrait.alt}
                       fill
                       priority
                       sizes="(max-width: 620px) 42vw, 34vw"
                     />
                   </span>
                 </a>
-                <span className="hero__title-side hero__title-side--right">GH</span>
+                <span className="hero__title-side hero__title-side--right">
+                  {profile.hero.lastName.right}
+                </span>
               </span>
             </span>
           </h1>
 
           <nav className="hero__nav" aria-label="Primary navigation">
-            {navLinks.map((link) => (
+            {profile.navLinks.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
@@ -102,9 +107,7 @@ export default function Home() {
 
         <div className="hero__bottom">
           <div className="hero__copy-mask">
-            <p className="hero__copy">
-              I build systems that move fast, scale hard, and make complex things feel simple.
-            </p>
+            <p className="hero__copy">{profile.hero.tagline}</p>
           </div>
         </div>
         <span className="hero__curtain" aria-hidden="true" />
@@ -113,14 +116,14 @@ export default function Home() {
       <section id="work" className="section section--work">
         <div className="section__heading">
           <h2>
-            FEATURED
-            <br />
-            WORK
+            {profile.work.headingLines.map((line, index) => (
+              <span key={line}>
+                {index > 0 ? <br /> : null}
+                {line}
+              </span>
+            ))}
           </h2>
-          <p>
-           Good System gets out of the way — functional, intentional, and built
-            around real people. Here is how I approached each project below.
-          </p>
+          <p>{profile.work.intro}</p>
         </div>
 
         <div className="project-list">
@@ -181,7 +184,7 @@ export default function Home() {
       <section id="experience" className="section section--split">
         <h2>EXPERIENCE</h2>
         <div className="timeline">
-          {experience.map((item) => (
+          {profile.experience.map((item) => (
             <article className="timeline__item" key={item.company}>
               <div className="timeline__content">
                 <div className="timeline__heading">
@@ -201,32 +204,23 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section section--closing" aria-label="Education and awards">
-        <article>
-          <p className="section__eyebrow">EDUCATION</p>
-          <h2>B.E. in Computer Science</h2>
-          <p>
-            Vidyavardhini&apos;s College of Engineering and Technology, May 2025.
-            GPA: 9.201 / 10.00.
-          </p>
-        </article>
-        <article>
-          <p className="section__eyebrow">AWARDS</p>
-          <h2>Built under pressure, shipped in public.</h2>
-          <p>
-            Winner of Kriyeta 3.0 at AITR Indore for a healthcare app and 1st
-            runner-up at VCET for a multi-social-media management app.
-          </p>
-        </article>
+      <section className="section section--closing" aria-label={profile.closing.ariaLabel}>
+        {profile.closing.items.map((item) => (
+          <article key={item.eyebrow}>
+            <p className="section__eyebrow">{item.eyebrow}</p>
+            <h2>{item.title}</h2>
+            <p>{item.body}</p>
+          </article>
+        ))}
       </section>
 
-      <footer id="contact" className="footer" aria-label="Hire Sharvesh">
+      <footer id="contact" className="footer" aria-label={profile.footer.ariaLabel}>
         <div className="footer__background" aria-hidden="true" />
 
         <div className="footer__body">
           <div className="footer__brand">
             <nav className="footer__links" aria-label="Social links">
-              {contactLinks.map((link) => (
+              {profile.footer.socialLinks.map((link) => (
                 <a
                   key={link.label}
                   href={link.href}
@@ -239,25 +233,25 @@ export default function Home() {
             </nav>
             <Image
               className="footer__wordmark"
-              src="/hire-me.svg"
-              alt="HIRE ME"
-              width={608}
-              height={106}
+              src={profile.footer.wordmark.src}
+              alt={profile.footer.wordmark.alt}
+              width={profile.footer.wordmark.width}
+              height={profile.footer.wordmark.height}
             />
           </div>
 
           <div className="footer__actions">
-            <a
-              className="footer__button footer__button--solid"
-              href="/sharvesh-resume.pdf"
-              target="_blank"
-              rel="noreferrer"
-            >
-              RESUME
-            </a>
-            <a className="footer__button footer__button--outline" href="/contact">
-              CONTACT ME
-            </a>
+            {profile.footer.actions.map((action) => (
+              <a
+                className={`footer__button footer__button--${action.variant ?? "outline"}`}
+                href={action.href}
+                key={action.label}
+                target={action.external ? "_blank" : undefined}
+                rel={action.external ? "noreferrer" : undefined}
+              >
+                {action.label}
+              </a>
+            ))}
           </div>
         </div>
       </footer>

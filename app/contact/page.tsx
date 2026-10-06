@@ -1,36 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { activeProfile } from "../content";
 
-const contactRows = [
-  {
-    label: "Email",
-    value: "sharveshsingh588@gmail.com",
-    href: "mailto:sharveshsingh588@gmail.com",
-  },
-  {
-    label: "GitHub",
-    value: "ss6239620",
-    href: "https://github.com/ss6239620",
-    external: true,
-  },
-  {
-    label: "LinkedIn",
-    value: "sharvesh-singh-b507ba231",
-    href: "https://linkedin.com/in/sharvesh-singh-b507ba231/",
-    external: true,
-  },
-  {
-    label: "Resume",
-    value: "sharvesh-resume.pdf",
-    href: "/sharvesh-resume.pdf",
-    external: true,
-  },
-];
+const { contact } = activeProfile;
 
 export const metadata: Metadata = {
-  title: "Contact | Sharvesh Singh",
-  description:
-    "Contact Sharvesh Singh for backend-heavy full-stack engineering, automation, telecom, and AI/code intelligence work.",
+  title: contact.metadata.title,
+  description: contact.metadata.description,
 };
 
 export default function ContactPage() {
@@ -46,16 +22,14 @@ export default function ContactPage() {
 
       <section className="contact-card" aria-labelledby="contact-title">
         <h1 id="contact-title" className="contact-title">
-          <span>Let&apos;s</span>
-          <span>Talk.</span>
+          {contact.titleLines.map((line) => (
+            <span key={line}>{line}</span>
+          ))}
         </h1>
-        <p>
-          Got a role, a technical problem, or a product that needs a backend with
-          some nerve? Email is the fastest way in.
-        </p>
+        <p>{contact.intro}</p>
 
         <div className="contact-row-list">
-          {contactRows.map((row) => (
+          {contact.rows.map((row) => (
             <a
               className="contact-row"
               href={row.href}

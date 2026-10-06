@@ -1,0 +1,413 @@
+{
+  "id": "sakshi",
+  "name": "Sakshi Sondigara",
+  "metadata": {
+    "title": "Sakshi Sondigara | Portfolio",
+    "description": "Designer crafting thoughtful digital products, visual systems, and calm user experiences."
+  },
+  "hero": {
+    "intro": "Hi, I'm",
+    "firstName": "SAKSHI",
+    "lastName": {
+      "full": "SONDIGARA",
+      "left": "SOND",
+      "right": "GARA"
+    },
+    "tagline": "Designer crafting thoughtful digital products, visual systems, and calm user experiences.",
+    "portrait": {
+      "src": "/name/sharvesh-silhouette.png",
+      "alt": ""
+    },
+    "portraitCursorLabel": "FIND OUT",
+    "layout": {
+      "titleFontSize": "clamp(4.25rem, 13.7vw, 16.25rem)",
+      "titleRowFontSize": "clamp(4rem, 10.2vw, 12.5rem)",
+      "titleTopScale": "1.02",
+      "titleRowScale": "1",
+      "titleLeftWidth": "31%",
+      "titleRightWidth": "31%",
+      "portraitFlex": "0 1 27%",
+      "portraitHeight": "clamp(4.25rem, 10.8vw, 12.5rem)",
+      "tabletTitleFontSize": "clamp(3rem, 14vw, 7rem)",
+      "tabletTitleRowFontSize": "clamp(2.9rem, 10.5vw, 5.5rem)",
+      "tabletTitleGrid": "auto minmax(6.5rem, 0.9fr) auto",
+      "mobileTitleFontSize": "clamp(2.45rem, 13vw, 4.7rem)",
+      "mobileTitleRowFontSize": "clamp(2.15rem, 10.8vw, 3.8rem)",
+      "mobileTitleGrid": "auto minmax(5.25rem, 0.8fr) auto",
+      "mobilePortraitHeight": "clamp(3rem, 15vw, 4.7rem)"
+    }
+  },
+  "navLinks": [
+    { "label": "ABOUT", "href": "/about" },
+    { "label": "CONTACT ME", "href": "/contact" }
+  ],
+  "work": {
+    "headingLines": ["FEATURED", "WORK"],
+    "intro": "Good design makes decisions easier. Here are a few sample case studies shaped around clarity, trust, and everyday usability.",
+    "projects": [
+      {
+        "slug": "atelier-identity",
+        "title": "Atelier Identity",
+        "tone": "telecom",
+        "image": "/projects/scale2world.png",
+        "imageAlt": "Brand identity presentation for a boutique studio",
+        "headline": "A premium brand identity system for a boutique creative studio",
+        "description": "Created a flexible visual identity, social language, typography system, and launch-ready brand kit for a studio moving from referrals to a public-facing presence.",
+        "summary": "Atelier Identity is a sample brand system project focused on helping a boutique studio look refined, consistent, and ready for client-facing growth.",
+        "role": "Brand Designer",
+        "period": "Concept project",
+        "type": "Brand identity",
+        "metrics": [
+          { "value": "0 → 1", "label": "BRAND SYSTEM" },
+          { "value": "24", "label": "SOCIAL TEMPLATES" },
+          { "value": "3", "label": "VISUAL DIRECTIONS" }
+        ],
+        "tags": ["BRANDING", "TYPOGRAPHY", "SOCIAL", "FIGMA"],
+        "cta": "VIEW PROJECT",
+        "links": [
+          { "label": "DISCUSS PROJECT", "href": "/contact" }
+        ],
+        "sections": [
+          {
+            "title": "Overview",
+            "body": [
+              "This dummy case study explores a boutique studio identity built around restraint, editorial typography, and a compact but practical visual system.",
+              "The goal was to make the studio feel premium without becoming cold, giving the team reusable assets for proposals, social launches, and client communication."
+            ]
+          },
+          {
+            "title": "Problem",
+            "body": [
+              "The studio needed a public-facing identity that could feel polished across small touchpoints: Instagram posts, proposal covers, website sections, and pitch decks."
+            ]
+          },
+          {
+            "title": "What I built",
+            "body": [
+              "I shaped a simple identity kit that could scale from a logo lockup to a lightweight marketing system."
+            ],
+            "bullets": [
+              "Logo direction, typography pairing, and color rules.",
+              "Reusable social templates for launches and client proof points.",
+              "Proposal and deck layout patterns for consistent storytelling.",
+              "A small visual guideline so future assets stay aligned."
+            ]
+          },
+          {
+            "title": "Impact",
+            "body": [
+              "The system gives the studio a cleaner first impression and a practical way to keep new material consistent without redesigning every post or proposal from scratch."
+            ]
+          },
+          {
+            "title": "Stack",
+            "body": [
+              "Figma, typography systems, brand guidelines, social templates, layout grids, and visual direction."
+            ]
+          }
+        ]
+      },
+      {
+        "slug": "wellness-mobile",
+        "title": "Wellness Mobile",
+        "tone": "operations",
+        "image": "/projects/pms-easy.png",
+        "imageAlt": "Mobile app screens for wellness booking",
+        "headline": "A soft, task-focused mobile booking flow for wellness sessions",
+        "description": "Designed onboarding, booking, calendar, and session detail screens for a wellness app that needed to feel calm while keeping choices fast.",
+        "summary": "Wellness Mobile is a sample product design case study for a mobile app where users discover, book, and manage wellness sessions.",
+        "role": "UI/UX Designer",
+        "period": "Concept project",
+        "type": "Mobile app design",
+        "metrics": [
+          { "value": "18", "label": "APP SCREENS" },
+          { "value": "4", "label": "USER FLOWS" },
+          { "value": "2", "label": "PROTOTYPES" }
+        ],
+        "tags": ["MOBILE UI", "UX FLOWS", "PROTOTYPE", "FIGMA"],
+        "cta": "VIEW PROJECT",
+        "links": [
+          { "label": "DISCUSS PROJECT", "href": "/contact" }
+        ],
+        "sections": [
+          {
+            "title": "Overview",
+            "body": [
+              "This dummy project focuses on a wellness booking experience where the interface should reduce friction instead of competing for attention.",
+              "The screens balance soft visual cues with direct actions for browsing sessions, picking slots, and confirming bookings."
+            ]
+          },
+          {
+            "title": "Problem",
+            "body": [
+              "Booking flows often become cluttered when there are too many service types, trainers, prices, and available slots. The challenge was to keep the path understandable on a small screen."
+            ]
+          },
+          {
+            "title": "What I built",
+            "body": [
+              "I designed the key mobile journey from discovery to confirmation."
+            ],
+            "bullets": [
+              "Onboarding and preference screens.",
+              "Session discovery cards with clear time, price, and availability states.",
+              "Booking confirmation flow with payment-ready UI states.",
+              "Profile and upcoming-session screens for return users."
+            ]
+          },
+          {
+            "title": "Impact",
+            "body": [
+              "The concept creates a calmer booking experience by reducing decision noise and making the next action obvious at every step."
+            ]
+          },
+          {
+            "title": "Stack",
+            "body": [
+              "Figma, mobile UI, interaction states, prototyping, design systems, and user-flow mapping."
+            ]
+          }
+        ]
+      },
+      {
+        "slug": "luma-design-system",
+        "title": "Luma System",
+        "tone": "intelligence",
+        "image": "/projects/introspect.webp",
+        "imageAlt": "Design system components and interface states",
+        "headline": "A reusable design system for a small SaaS product team",
+        "description": "Defined components, states, color usage, spacing rules, and documentation patterns so product screens could stay consistent as the team shipped faster.",
+        "summary": "Luma System is a dummy design-system project for a SaaS product team that needed reusable components, clear states, and better handoff habits.",
+        "role": "Product Designer",
+        "period": "Concept project",
+        "type": "Design system",
+        "metrics": [
+          { "value": "32", "label": "COMPONENTS" },
+          { "value": "6", "label": "FOUNDATIONS" },
+          { "value": "1", "label": "SOURCE OF TRUTH" }
+        ],
+        "tags": ["DESIGN SYSTEM", "COMPONENTS", "TOKENS", "HANDOFF"],
+        "cta": "VIEW PROJECT",
+        "links": [
+          { "label": "DISCUSS PROJECT", "href": "/contact" }
+        ],
+        "sections": [
+          {
+            "title": "Overview",
+            "body": [
+              "This dummy case study covers a practical design system for a small SaaS team: buttons, inputs, cards, tables, empty states, modals, and documentation.",
+              "The work is less about decorative UI and more about helping designers and developers make the same product decisions repeatedly."
+            ]
+          },
+          {
+            "title": "Problem",
+            "body": [
+              "The product had similar screens built in slightly different ways. That made design updates slower and handoff more ambiguous."
+            ]
+          },
+          {
+            "title": "What I built",
+            "body": [
+              "I organized the system around foundations, reusable components, and documentation that explains when to use each pattern."
+            ],
+            "bullets": [
+              "Color, typography, spacing, and elevation foundations.",
+              "Buttons, forms, cards, tables, tags, and feedback components.",
+              "Interaction states for hover, focus, loading, error, empty, and disabled conditions.",
+              "Developer handoff notes for spacing and responsive behavior."
+            ]
+          },
+          {
+            "title": "Impact",
+            "body": [
+              "The design system gives the team a faster way to create consistent product screens and reduces ambiguity during implementation."
+            ]
+          },
+          {
+            "title": "Stack",
+            "body": [
+              "Figma components, variants, design tokens, documentation, responsive grids, and product handoff."
+            ]
+          }
+        ]
+      },
+      {
+        "slug": "launch-landing",
+        "title": "Launch Landing",
+        "tone": "systems",
+        "image": "/projects/crypt-server.webp",
+        "imageAlt": "Landing page visual direction and responsive sections",
+        "headline": "A conversion-focused landing page for an early-stage product",
+        "description": "Designed a launch page with a clear hero, proof points, feature sections, pricing cues, and a simple contact path for early customer conversations.",
+        "summary": "Launch Landing is a dummy website design project for an early-stage product that needs to explain value quickly and guide visitors toward contact.",
+        "role": "Website Designer",
+        "period": "Concept project",
+        "type": "Landing page",
+        "metrics": [
+          { "value": "7", "label": "SECTIONS" },
+          { "value": "2", "label": "BREAKPOINTS" },
+          { "value": "1", "label": "CLEAR CTA" }
+        ],
+        "tags": ["WEB DESIGN", "LANDING PAGE", "RESPONSIVE", "CTA"],
+        "cta": "VIEW PROJECT",
+        "links": [
+          { "label": "DISCUSS PROJECT", "href": "/contact" }
+        ],
+        "sections": [
+          {
+            "title": "Overview",
+            "body": [
+              "This dummy case study frames a landing page for an early-stage product where the first viewport needs to explain the offer quickly and confidently.",
+              "The page uses direct messaging, structured proof points, and restrained visuals so the product feels trustworthy from the first scan."
+            ]
+          },
+          {
+            "title": "Problem",
+            "body": [
+              "The product needed a simple marketing page that could support launches, investor sharing, and customer discovery without feeling like a generic template."
+            ]
+          },
+          {
+            "title": "What I built",
+            "body": [
+              "I designed the page structure, responsive behavior, and visual hierarchy around a clear path from interest to contact."
+            ],
+            "bullets": [
+              "Hero message, primary CTA, and supporting value copy.",
+              "Feature sections that are easy to scan.",
+              "Proof and pricing cues for trust-building.",
+              "Responsive desktop and mobile layouts."
+            ]
+          },
+          {
+            "title": "Impact",
+            "body": [
+              "The result is a practical launch surface that can support early conversations while leaving room for the product story to evolve."
+            ]
+          },
+          {
+            "title": "Stack",
+            "body": [
+              "Figma, responsive layout, marketing strategy, conversion copy structure, and interaction notes."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "experience": [
+    {
+      "company": "Independent Design Practice",
+      "period": "2025 - Present",
+      "role": "UI/UX Designer",
+      "description": "Designing mobile and web experiences for early-stage products, from user flows and wireframes to visual systems and polished prototypes.",
+      "highlights": ["Product UI", "Design systems", "Mobile flows", "Figma prototypes"]
+    },
+    {
+      "company": "Studio Projects",
+      "period": "2024 - 2025",
+      "role": "Visual Designer",
+      "description": "Created brand directions, social templates, landing pages, and reusable visual assets for small businesses and concept launches.",
+      "highlights": ["Brand identity", "Social design", "Landing pages", "Visual systems"]
+    }
+  ],
+  "closing": {
+    "ariaLabel": "Education and recognition",
+    "items": [
+      {
+        "eyebrow": "EDUCATION",
+        "title": "Design and digital product learning",
+        "body": "Currently building a focused design portfolio across UI/UX, brand identity, mobile experiences, and design systems."
+      },
+      {
+        "eyebrow": "FOCUS",
+        "title": "Clear interfaces with a visual point of view.",
+        "body": "Interested in product teams, studios, and founders who care about useful flows, polished details, and thoughtful visual language."
+      }
+    ]
+  },
+  "footer": {
+    "ariaLabel": "Hire Sakshi",
+    "socialLinks": [
+      { "label": "LINKEDIN", "href": "https://www.linkedin.com/", "external": true },
+      { "label": "BEHANCE", "href": "https://www.behance.net/", "external": true },
+      { "label": "EMAIL", "href": "mailto:sakshi@example.com" }
+    ],
+    "wordmark": {
+      "src": "/hire-me.svg",
+      "alt": "HIRE ME",
+      "width": 608,
+      "height": 106
+    },
+    "actions": [
+      { "label": "CONTACT ME", "href": "/contact", "variant": "solid" }
+    ]
+  },
+  "about": {
+    "metadata": {
+      "title": "About | Sakshi Sondigara",
+      "description": "About Sakshi Sondigara, a designer creating thoughtful digital products, visual systems, and user-centered interfaces."
+    },
+    "title": "About",
+    "portrait": {
+      "src": "/name/sharvesh-silhouette.png",
+      "alt": ""
+    },
+    "shortVersion": {
+      "heading": "The short version",
+      "lead": "I'm Sakshi, a designer focused on calm, useful digital experiences.",
+      "paragraphs": [
+        "I like turning messy ideas into clear flows, polished screens, and visual systems that make products easier to understand."
+      ]
+    },
+    "story": {
+      "heading": "How I got here",
+      "lead": "I started with visual details and kept moving closer to product problems.",
+      "paragraphs": [
+        "The more I worked on interfaces, the more I cared about the journey behind each screen: what the user is trying to do, what feels confusing, and where design can quietly remove friction.",
+        "My current portfolio explores branding, mobile UI, design systems, and landing pages. The common thread is simple: make the experience feel clear, composed, and useful."
+      ],
+      "pull": "Good design should feel intentional before it calls attention to itself."
+    },
+    "skillsHeading": "Stack",
+    "skillGroups": [
+      { "title": "Design Tools", "items": ["Figma", "FigJam", "Adobe Photoshop", "Adobe Illustrator"] },
+      { "title": "Product Design", "items": ["Wireframes", "User flows", "Prototyping", "Responsive UI", "Design systems"] },
+      { "title": "Visual Design", "items": ["Brand identity", "Typography", "Color systems", "Social templates", "Layout"] },
+      { "title": "Collaboration", "items": ["Handoff", "Component specs", "Feedback cycles", "Presentation decks"] }
+    ],
+    "interests": {
+      "heading": "Off the clock",
+      "items": [
+        { "label": "Moodboards.", "text": "I like collecting references and noticing why certain layouts, colors, and textures feel right." },
+        { "label": "Travel.", "text": "New places are a good reminder that design is also about movement, signage, habits, and atmosphere." },
+        { "label": "Sketching.", "text": "I use quick sketches to get rough ideas out before polishing anything in Figma." }
+      ]
+    },
+    "currently": {
+      "heading": "Currently",
+      "paragraphs": [
+        "I'm shaping a design portfolio around digital products, brand systems, and mobile-first user experiences.",
+        "If you're building something that needs a clean visual direction, reach out."
+      ],
+      "contactRows": [
+        { "label": "Email", "value": "sakshi@example.com", "href": "mailto:sakshi@example.com" },
+        { "label": "Behance", "value": "behance.net/placeholder", "href": "https://www.behance.net/", "external": true },
+        { "label": "LinkedIn", "value": "linkedin.com/in/placeholder", "href": "https://www.linkedin.com/", "external": true }
+      ]
+    }
+  },
+  "contact": {
+    "metadata": {
+      "title": "Contact | Sakshi Sondigara",
+      "description": "Contact Sakshi Sondigara for UI/UX design, product design, brand identity, and design-system work."
+    },
+    "titleLines": ["Let's", "Design."],
+    "intro": "Have a product, brand, or interface that needs a clearer direction? Email is the best place to start.",
+    "rows": [
+      { "label": "Email", "value": "sakshi@example.com", "href": "mailto:sakshi@example.com" },
+      { "label": "Behance", "value": "behance.net/placeholder", "href": "https://www.behance.net/", "external": true },
+      { "label": "LinkedIn", "value": "linkedin.com/in/placeholder", "href": "https://www.linkedin.com/", "external": true }
+    ]
+  }
+}
