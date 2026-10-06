@@ -1,5 +1,7 @@
 import Image from "next/image";
+import Link from "next/link";
 import CursorEffects from "./cursor-effects";
+import { projects } from "./work/projects";
 
 const linkedInUrl = "https://linkedin.com/in/sharvesh-singh-b507ba231/";
 
@@ -7,69 +9,6 @@ const navLinks = [
   { label: "ABOUT", href: "/about" },
   { label: "CONTACT ME", href: "/contact" },
   { label: "RESUME", href: "/sharvesh-resume.pdf", external: true },
-];
-
-const projects = [
-  {
-    title: "Scale2World",
-    href: "https://www.scale2world.com/",
-    tone: "telecom",
-    image: "/projects/scale2world.png",
-    headline: "Scaled an SMS API platform from 150 TPS to 5,878 sustained req/s",
-    description:
-      "Led a 5-member team across NATS JetStream workers, Redis rate limiting, HAProxy routing, SMPP/HTTP gateways, ClickHouse analytics, and Grafana-backed monitoring.",
-    metrics: [
-      { value: "6,800", label: "PEAK REQ/S" },
-      { value: "344MS", label: "P99 LATENCY" },
-    ],
-    tags: ["NATS JETSTREAM", "REDIS", "HAPROXY", "CLICKHOUSE"],
-    cta: "VISIT",
-  },
-  {
-    title: "PMS EASY",
-    href: "https://pmseasy.in/",
-    tone: "operations",
-    image: "/projects/pms-easy.png",
-    headline: "End-to-end property operations with OTA booking and live inventory sync",
-    description:
-      "Built availability workflows that automate multi-channel reservations and reduce manual operations across booking, inventory, and property-management flows.",
-    metrics: [
-      { value: "OTA", label: "BOOKING FLOWS" },
-      { value: "LIVE", label: "INVENTORY SYNC" },
-    ],
-    tags: ["REACT", "WORKFLOWS", "BOOKING", "OPS"],
-    cta: "VISIT",
-  },
-  {
-    title: "Introspect",
-    href: "/contact",
-    tone: "intelligence",
-    image: "/projects/introspect.webp",
-    headline: "Tenant-scoped MCP context platform for startup code intelligence",
-    description:
-      "Built an MCP server that authenticates AI clients per startup, unifies SQL/NoSQL/repository context, and exposes strict startupId-scoped analytics, relationship, and codebase tools.",
-    metrics: [
-      { value: "26+", label: "CONTEXT TOOLS" },
-      { value: "4", label: "DATA SOURCES" },
-    ],
-    tags: ["MCP", "NEXT.JS", "NODE.JS", "EMBEDDINGS"],
-    cta: "DISCUSS",
-  },
-  {
-    title: "Crypt-Server",
-    href: "https://github.com/ss6239620/multi-orm",
-    tone: "systems",
-    image: "/projects/crypt-server.webp",
-    headline: "C++ Linux HTTP/1.1 server with reusable database infrastructure",
-    description:
-      "Implemented epoll LT/ET modes, Reactor/Proactor flows, pthread workers, keep-alive timers, mmap/writev static responses, rotating logs, and RAII-managed MySQL pooling.",
-    metrics: [
-      { value: "HTTP/1.1", label: "SERVER CORE" },
-      { value: "MULTI-ORM", label: "DB LAYER" },
-    ],
-    tags: ["C++", "EPOLL", "PTHREADS", "MYSQL"],
-    cta: "VIEW CODE",
-  },
 ];
 
 const experience = [
@@ -191,11 +130,9 @@ export default function Home() {
         <div className="project-list">
           {projects.map((project) => (
             <article className={`project-card project-card--${project.tone}`} key={project.title}>
-              <a
+              <Link
                 className="project-card__link"
-                href={project.href}
-                target={project.href.startsWith("http") ? "_blank" : undefined}
-                rel={project.href.startsWith("http") ? "noreferrer" : undefined}
+                href={`/work/${project.slug}`}
                 data-cursor-label={project.cta}
               >
                 <div className="project-card__media" aria-hidden="true">
@@ -239,7 +176,7 @@ export default function Home() {
                     </span>
                   </div>
                 </div>
-              </a>
+              </Link>
             </article>
           ))}
         </div>
