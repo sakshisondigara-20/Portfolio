@@ -110,9 +110,10 @@ a {
   z-index: 10000;
   overflow: hidden;
   pointer-events: none;
-  opacity: 1;
+  opacity: 0;
   mix-blend-mode: difference;
   transform: translateZ(0);
+  transition: opacity 160ms ease;
 }
 
 .cursor-fluid canvas {
@@ -122,6 +123,10 @@ a {
   background: transparent !important;
   image-rendering: auto;
   pointer-events: none;
+}
+
+.cursor-fluid--active {
+  opacity: 1;
 }
 
 .cursor-main {
@@ -139,6 +144,10 @@ a {
   mix-blend-mode: difference;
   pointer-events: none;
   will-change: height, opacity, transform, width;
+}
+
+.cursor-main--label {
+  border-radius: 8px;
 }
 
 .cursor-main span {

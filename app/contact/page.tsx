@@ -9,13 +9,13 @@ const contactRows = [
   },
   {
     label: "GitHub",
-    value: "/ss6239620",
+    value: "ss6239620",
     href: "https://github.com/ss6239620",
     external: true,
   },
   {
     label: "LinkedIn",
-    value: "/in/sharvesh-singh-b507ba231",
+    value: "sharvesh-singh-b507ba231",
     href: "https://linkedin.com/in/sharvesh-singh-b507ba231/",
     external: true,
   },

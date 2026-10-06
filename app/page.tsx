@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import CursorEffects from "./cursor-effects";
 import { projects } from "./work/projects";
 
 const linkedInUrl = "https://linkedin.com/in/sharvesh-singh-b507ba231/";
@@ -47,8 +46,6 @@ const contactLinks = [
 export default function Home() {
   return (
     <main className="portfolio">
-      <CursorEffects />
-
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero__background" aria-hidden="true">
           <span className="hero__grain" />
@@ -106,8 +103,7 @@ export default function Home() {
         <div className="hero__bottom">
           <div className="hero__copy-mask">
             <p className="hero__copy">
-              Backend-leaning full-stack engineer building high-throughput telecom,
-              AI/code intelligence, automation, and CMS products.
+              I build systems that move fast, scale hard, and make complex things feel simple.
             </p>
           </div>
         </div>

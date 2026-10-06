@@ -18,9 +18,9 @@ import {
 import type { OGLRenderingContext } from "ogl";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
-const INTERACTIVE_SELECTOR =
-  'a, button, [role="button"], input, textarea, select, label, summary';
 const LABEL_SELECTOR = "[data-cursor-label], a.project-card__link";
+const FLUID_ZONE_SELECTOR = ".hero, .footer";
+const HERO_ZONE_SELECTOR = ".hero";
 const DEFAULT_LABEL = "View";
 
 const FLUID_CONFIG = {
@@ -473,8 +473,19 @@ function createProgram(
   });
 }
 
-function FluidCursorLayer({ enabled }: { enabled: boolean }) {
+function FluidCursorLayer({
+  active,
+  enabled,
+}: {
+  active: boolean;
+  enabled: boolean;
+}) {
   const layerRef = useRef<HTMLDivElement>(null);
+  const activeRef = useRef(active);
+
+  useEffect(() => {
+    activeRef.current = active;
+  }, [active]);
 
   useEffect(() => {
     const layer = layerRef.current;
@@ -758,6 +769,11 @@ function FluidCursorLayer({ enabled }: { enabled: boolean }) {
     };
 
     const handlePointerMove = (event: PointerEvent) => {
+      if (!activeRef.current) {
+        hasLastPoint = false;
+        return;
+      }
+
       const rect = gl.canvas.getBoundingClientRect();
 
       if (!rect.width || !rect.height) {
@@ -902,7 +918,13 @@ function FluidCursorLayer({ enabled }: { enabled: boolean }) {
     };
   }, [enabled]);
 
-  return <div ref={layerRef} className="cursor-fluid" aria-hidden="true" />;
+  return (
+    <div
+      ref={layerRef}
+      className={`cursor-fluid${active ? " cursor-fluid--active" : ""}`}
+      aria-hidden="true"
+    />
+  );
 }
 
 export default function CursorEffects() {
@@ -914,12 +936,14 @@ export default function CursorEffects() {
   const springY = useSpring(mouseY, { damping: 35, stiffness: 500, mass: 0.5 });
   const [enabled, setEnabled] = useState(false);
   const [visible, setVisible] = useState(false);
-  const [interactive, setInteractive] = useState(false);
+  const [fluidActive, setFluidActive] = useState(false);
   const [labelState, setLabelState] = useState({
     label: DEFAULT_LABEL,
     open: false,
   });
   const [labelWidth, setLabelWidth] = useState(88);
+  const cursorHasLabel = labelState.open;
+  const customCursorActive = visible;
 
   useEffect(() => {
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
@@ -939,11 +963,8 @@ export default function CursorEffects() {
 
   useEffect(() => {
     if (!enabled) {
-      document.body.classList.remove("custom-cursor-active");
       return;
     }
-
-    document.body.classList.add("custom-cursor-active");
 
     const root = document.documentElement;
     let animationFrame = 0;
@@ -969,7 +990,14 @@ export default function CursorEffects() {
       animationFrame = window.requestAnimationFrame(renderHeroLight);
     };
 
-    const updateHeroLight = (event: MouseEvent) => {
+    const updateHeroLight = (event: MouseEvent, active: boolean) => {
+      if (!active) {
+        targetLightX = 84;
+        targetLightY = 88;
+        targetLightAlpha = 0.16;
+        return;
+      }
+
       const viewportWidth = Math.max(window.innerWidth, 1);
       const viewportHeight = Math.max(window.innerHeight, 1);
       const x = event.clientX / viewportWidth;
@@ -985,17 +1013,31 @@ export default function CursorEffects() {
 
     const updateHoverState = (eventTarget: EventTarget | null) => {
       if (!(eventTarget instanceof Element)) {
-        setInteractive(false);
+        setFluidActive(false);
         setLabelState((current) =>
           current.open ? { label: current.label, open: false } : current,
         );
         return;
       }
 
-      const nextInteractive = Boolean(eventTarget.closest(INTERACTIVE_SELECTOR));
-      setInteractive((current) =>
-        current === nextInteractive ? current : nextInteractive,
+      const nextFluidActive = Boolean(
+        eventTarget.closest(FLUID_ZONE_SELECTOR),
       );
+      const nextHeroActive = Boolean(eventTarget.closest(HERO_ZONE_SELECTOR));
+
+      setFluidActive((current) =>
+        current === nextFluidActive ? current : nextFluidActive,
+      );
+      return nextHeroActive;
+    };
+
+    const updateLabelState = (eventTarget: EventTarget | null) => {
+      if (!(eventTarget instanceof Element)) {
+        setLabelState((current) =>
+          current.open ? { label: current.label, open: false } : current,
+        );
+        return;
+      }
 
       const labelElement = eventTarget.closest<HTMLElement>(LABEL_SELECTOR);
       const nextLabel =
@@ -1020,7 +1062,9 @@ export default function CursorEffects() {
         return;
       }
 
-      updateHeroLight(event);
+      const heroActive = updateHoverState(event.target);
+      updateLabelState(event.target);
+      updateHeroLight(event, Boolean(heroActive));
 
       if (shouldReduceMotion) {
         mouseX.jump(event.clientX);
@@ -1031,11 +1075,12 @@ export default function CursorEffects() {
       }
 
       setVisible(true);
-      updateHoverState(event.target);
     };
 
     const handleMouseOver = (event: MouseEvent) => {
-      updateHoverState(event.target);
+      const heroActive = updateHoverState(event.target);
+      updateLabelState(event.target);
+      updateHeroLight(event, Boolean(heroActive));
     };
 
     const handleMouseLeave = () => {
@@ -1043,7 +1088,7 @@ export default function CursorEffects() {
       targetLightY = 88;
       targetLightAlpha = 0.16;
       setVisible(false);
-      setInteractive(false);
+      setFluidActive(false);
       setLabelState((current) =>
         current.open ? { label: current.label, open: false } : current,
       );
@@ -1061,9 +1106,21 @@ export default function CursorEffects() {
       root.style.removeProperty("--hero-light-x");
       root.style.removeProperty("--hero-light-y");
       root.style.removeProperty("--hero-light-alpha");
-      document.body.classList.remove("custom-cursor-active");
     };
   }, [enabled, mouseX, mouseY, shouldReduceMotion]);
+
+  useEffect(() => {
+    document.body.classList.toggle(
+      "custom-cursor-active",
+      enabled && customCursorActive,
+    );
+  }, [customCursorActive, enabled]);
+
+  useEffect(() => {
+    return () => {
+      document.body.classList.remove("custom-cursor-active");
+    };
+  }, []);
 
   useLayoutEffect(() => {
     if (labelRef.current) {
@@ -1075,19 +1132,18 @@ export default function CursorEffects() {
     return null;
   }
 
-  const cursorHasLabel = labelState.open;
-  const cursorSize = cursorHasLabel ? labelWidth : interactive ? 24 : 16;
-  const cursorHeight = cursorHasLabel ? 40 : interactive ? 24 : 16;
-  const shouldRenderCursor = visible || interactive || cursorHasLabel;
+  const cursorSize = cursorHasLabel ? labelWidth : 16;
+  const cursorHeight = cursorHasLabel ? 40 : 16;
+  const shouldRenderCursor = customCursorActive;
 
   return (
     <>
-      <FluidCursorLayer enabled={enabled && visible} />
+      <FluidCursorLayer active={fluidActive} enabled={enabled && visible} />
 
       {shouldRenderCursor ? (
         <motion.div
           aria-hidden="true"
-          className="cursor-main"
+          className={`cursor-main${cursorHasLabel ? " cursor-main--label" : ""}`}
           style={{
             x: springX,
             y: springY,
