@@ -1,3 +1,4 @@
+import Image from "next/image";
 import CursorEffects from "./cursor-effects";
 
 const navLinks = [
@@ -70,11 +71,16 @@ export default function Home() {
                 aria-label="Read about Sharvesh Singh"
                 data-cursor-label="FIND OUT"
               >
-                <span className="hero__portrait-figure" aria-hidden="true">
-                  <span className="hero__portrait-head" />
-                  <span className="hero__portrait-body" />
+                <span className="hero__portrait-zoom" aria-hidden="true">
+                  <Image
+                    className="hero__portrait-image"
+                    src="/name/sharvesh-silhouette.png"
+                    alt=""
+                    fill
+                    priority
+                    sizes="(max-width: 620px) 100vw, 34vw"
+                  />
                 </span>
-                <span className="hero__portrait-mark" aria-hidden="true" />
               </a>
               <span className="hero__title-side hero__title-side--right">GH</span>
             </span>

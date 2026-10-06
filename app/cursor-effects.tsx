@@ -945,6 +945,44 @@ export default function CursorEffects() {
 
     document.body.classList.add("custom-cursor-active");
 
+    const root = document.documentElement;
+    let animationFrame = 0;
+    let currentLightX = 84;
+    let currentLightY = 88;
+    let currentLightAlpha = 0.16;
+    let targetLightX = currentLightX;
+    let targetLightY = currentLightY;
+    let targetLightAlpha = currentLightAlpha;
+
+    const renderHeroLight = () => {
+      currentLightX += (targetLightX - currentLightX) * 0.12;
+      currentLightY += (targetLightY - currentLightY) * 0.12;
+      currentLightAlpha += (targetLightAlpha - currentLightAlpha) * 0.1;
+
+      root.style.setProperty("--hero-light-x", `${currentLightX.toFixed(2)}%`);
+      root.style.setProperty("--hero-light-y", `${currentLightY.toFixed(2)}%`);
+      root.style.setProperty(
+        "--hero-light-alpha",
+        currentLightAlpha.toFixed(3),
+      );
+
+      animationFrame = window.requestAnimationFrame(renderHeroLight);
+    };
+
+    const updateHeroLight = (event: MouseEvent) => {
+      const viewportWidth = Math.max(window.innerWidth, 1);
+      const viewportHeight = Math.max(window.innerHeight, 1);
+      const x = event.clientX / viewportWidth;
+      const y = event.clientY / viewportHeight;
+      const bottomStrength = Math.min(1, Math.max(0, (y - 0.22) / 0.78));
+
+      targetLightX = (1 - x) * 100;
+      targetLightY = Math.max(54, y * 100);
+      targetLightAlpha = 0.12 + bottomStrength * 0.58;
+    };
+
+    animationFrame = window.requestAnimationFrame(renderHeroLight);
+
     const updateHoverState = (eventTarget: EventTarget | null) => {
       if (!(eventTarget instanceof Element)) {
         setInteractive(false);
@@ -978,6 +1016,8 @@ export default function CursorEffects() {
     };
 
     const handleMouseMove = (event: MouseEvent) => {
+      updateHeroLight(event);
+
       if (shouldReduceMotion) {
         mouseX.jump(event.clientX);
         mouseY.jump(event.clientY);
@@ -995,6 +1035,9 @@ export default function CursorEffects() {
     };
 
     const handleMouseLeave = () => {
+      targetLightX = 84;
+      targetLightY = 88;
+      targetLightAlpha = 0.16;
       setVisible(false);
       setInteractive(false);
       setLabelState((current) =>
@@ -1010,6 +1053,10 @@ export default function CursorEffects() {
       window.removeEventListener("mousemove", handleMouseMove);
       window.removeEventListener("mouseover", handleMouseOver);
       document.removeEventListener("mouseleave", handleMouseLeave);
+      window.cancelAnimationFrame(animationFrame);
+      root.style.removeProperty("--hero-light-x");
+      root.style.removeProperty("--hero-light-y");
+      root.style.removeProperty("--hero-light-alpha");
       document.body.classList.remove("custom-cursor-active");
     };
   }, [enabled, mouseX, mouseY, shouldReduceMotion]);
