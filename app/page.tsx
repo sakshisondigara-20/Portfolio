@@ -14,6 +14,7 @@ const projects = [
     title: "Scale2World",
     href: "https://www.scale2world.com/",
     tone: "telecom",
+    image: "/projects/scale2world.png",
     headline: "Scaled an SMS API platform from 150 TPS to 5,878 sustained req/s",
     description:
       "Led a 5-member team across NATS JetStream workers, Redis rate limiting, HAProxy routing, SMPP/HTTP gateways, ClickHouse analytics, and Grafana-backed monitoring.",
@@ -25,9 +26,25 @@ const projects = [
     cta: "VISIT",
   },
   {
+    title: "PMS EASY",
+    href: "https://pmseasy.in/",
+    tone: "operations",
+    image: "/projects/pms-easy.png",
+    headline: "End-to-end property operations with OTA booking and live inventory sync",
+    description:
+      "Built availability workflows that automate multi-channel reservations and reduce manual operations across booking, inventory, and property-management flows.",
+    metrics: [
+      { value: "OTA", label: "BOOKING FLOWS" },
+      { value: "LIVE", label: "INVENTORY SYNC" },
+    ],
+    tags: ["REACT", "WORKFLOWS", "BOOKING", "OPS"],
+    cta: "VISIT",
+  },
+  {
     title: "Introspect",
     href: "/contact",
     tone: "intelligence",
+    image: "/projects/introspect.webp",
     headline: "Tenant-scoped MCP context platform for startup code intelligence",
     description:
       "Built an MCP server that authenticates AI clients per startup, unifies SQL/NoSQL/repository context, and exposes strict startupId-scoped analytics, relationship, and codebase tools.",
@@ -42,6 +59,7 @@ const projects = [
     title: "Crypt-Server",
     href: "https://github.com/ss6239620/multi-orm",
     tone: "systems",
+    image: "/projects/crypt-server.webp",
     headline: "C++ Linux HTTP/1.1 server with reusable database infrastructure",
     description:
       "Implemented epoll LT/ET modes, Reactor/Proactor flows, pthread workers, keep-alive timers, mmap/writev static responses, rotating logs, and RAII-managed MySQL pooling.",
@@ -51,20 +69,6 @@ const projects = [
     ],
     tags: ["C++", "EPOLL", "PTHREADS", "MYSQL"],
     cta: "VIEW CODE",
-  },
-  {
-    title: "PMS EASY",
-    href: "https://pmseasy.in/",
-    tone: "operations",
-    headline: "End-to-end property operations with OTA booking and live inventory sync",
-    description:
-      "Built availability workflows that automate multi-channel reservations and reduce manual operations across booking, inventory, and property-management flows.",
-    metrics: [
-      { value: "OTA", label: "BOOKING FLOWS" },
-      { value: "LIVE", label: "INVENTORY SYNC" },
-    ],
-    tags: ["REACT", "WORKFLOWS", "BOOKING", "OPS"],
-    cta: "VISIT",
   },
 ];
 
@@ -179,8 +183,8 @@ export default function Home() {
             WORK
           </h2>
           <p>
-            Selected systems from my resume, shaped like case studies: the problem
-            space, the technical surface, and the measurable part that mattered.
+           Good System gets out of the way — functional, intentional, and built
+            around real people. Here is how I approached each project below.
           </p>
         </div>
 
@@ -195,9 +199,14 @@ export default function Home() {
                 data-cursor-label={project.cta}
               >
                 <div className="project-card__media" aria-hidden="true">
-                  <span className="project-card__orb" />
-                  <span className="project-card__grid" />
-                  <span className="project-card__signal" />
+                  <Image
+                    className="project-card__image"
+                    src={project.image}
+                    alt=""
+                    fill
+                    sizes="(max-width: 900px) calc(100vw - 2rem), 38vw"
+                  />
+                  <span className="project-card__media-vignette" />
                 </div>
                 <div className="project-card__content">
                   <div className="project-card__top">
