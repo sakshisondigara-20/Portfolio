@@ -1,49 +1,104 @@
 import Image from "next/image";
 import CursorEffects from "./cursor-effects";
 
+const linkedInUrl = "https://linkedin.com/in/sharvesh-singh-b507ba231/";
+
 const navLinks = [
-  { label: "ABOUT", href: "#about" },
-  { label: "CONTACT ME", href: "#contact" },
-  { label: "RESUME", href: "#experience" },
+  { label: "ABOUT", href: "/about" },
+  { label: "CONTACT ME", href: "/contact" },
+  { label: "RESUME", href: "/sharvesh-resume.pdf", external: true },
 ];
 
 const projects = [
   {
-    title: "PORTFOLIO",
-    headline: "A cinematic landing page built with Next.js",
+    title: "Scale2World",
+    href: "https://www.scale2world.com/",
+    tone: "telecom",
+    headline: "Scaled an SMS API platform from 150 TPS to 5,878 sustained req/s",
     description:
-      "A bold first fold with oversized typography, responsive motion, and a visual system ready for real work samples.",
-    meta: ["NEXT.JS", "RESPONSIVE UI"],
+      "Led a 5-member team across NATS JetStream workers, Redis rate limiting, HAProxy routing, SMPP/HTTP gateways, ClickHouse analytics, and Grafana-backed monitoring.",
+    metrics: [
+      { value: "6,800", label: "PEAK REQ/S" },
+      { value: "344MS", label: "P99 LATENCY" },
+    ],
+    tags: ["NATS JETSTREAM", "REDIS", "HAPROXY", "CLICKHOUSE"],
+    cta: "VISIT",
   },
   {
-    title: "DASHBOARD",
-    headline: "Clean product surfaces for complex workflows",
+    title: "Introspect",
+    href: "/contact",
+    tone: "intelligence",
+    headline: "Tenant-scoped MCP context platform for startup code intelligence",
     description:
-      "Focused layouts, clear hierarchy, and interaction states designed for fast scanning and daily use.",
-    meta: ["REACT", "UX SYSTEMS"],
+      "Built an MCP server that authenticates AI clients per startup, unifies SQL/NoSQL/repository context, and exposes strict startupId-scoped analytics, relationship, and codebase tools.",
+    metrics: [
+      { value: "26+", label: "CONTEXT TOOLS" },
+      { value: "4", label: "DATA SOURCES" },
+    ],
+    tags: ["MCP", "NEXT.JS", "NODE.JS", "EMBEDDINGS"],
+    cta: "DISCUSS",
   },
   {
-    title: "WEB APP",
-    headline: "Fast interfaces with polished front-end details",
+    title: "Crypt-Server",
+    href: "https://github.com/ss6239620/multi-orm",
+    tone: "systems",
+    headline: "C++ Linux HTTP/1.1 server with reusable database infrastructure",
     description:
-      "Reusable sections, strong spacing, and small motion touches that make a page feel deliberate.",
-    meta: ["TYPESCRIPT", "ANIMATION"],
+      "Implemented epoll LT/ET modes, Reactor/Proactor flows, pthread workers, keep-alive timers, mmap/writev static responses, rotating logs, and RAII-managed MySQL pooling.",
+    metrics: [
+      { value: "HTTP/1.1", label: "SERVER CORE" },
+      { value: "MULTI-ORM", label: "DB LAYER" },
+    ],
+    tags: ["C++", "EPOLL", "PTHREADS", "MYSQL"],
+    cta: "VIEW CODE",
+  },
+  {
+    title: "PMS EASY",
+    href: "https://pmseasy.in/",
+    tone: "operations",
+    headline: "End-to-end property operations with OTA booking and live inventory sync",
+    description:
+      "Built availability workflows that automate multi-channel reservations and reduce manual operations across booking, inventory, and property-management flows.",
+    metrics: [
+      { value: "OTA", label: "BOOKING FLOWS" },
+      { value: "LIVE", label: "INVENTORY SYNC" },
+    ],
+    tags: ["REACT", "WORKFLOWS", "BOOKING", "OPS"],
+    cta: "VISIT",
   },
 ];
 
 const experience = [
   {
-    role: "Next.js Developer",
-    period: "2026",
+    company: "Scalix Enterprise Solution LLP",
+    period: "Jul 2025 - Present",
+    role: "Full-stack Developer",
     description:
-      "Building polished, responsive web experiences with React, TypeScript, and modern front-end tooling.",
+      "Building high-throughput telecom, CMS, AI assistant, and automation products across backend systems, dashboards, APIs, analytics, and operational tooling.",
+    highlights: ["Scale2World", "Dytext CMS", "Blend AI assistant", "n8n custom node"],
   },
   {
-    role: "Frontend Engineer",
-    period: "2025",
+    company: "Aspiring Celebrations Pvt. Ltd.",
+    period: "Jul 2024 - Jan 2025",
+    role: "Web Development Intern",
     description:
-      "Creating component-driven interfaces with performance, accessibility, and visual craft in mind.",
+      "Built PMS EASY for property operations, bringing booking, availability, OTA workflows, and live inventory sync into a clearer web platform.",
+    highlights: ["PMS EASY", "PHP", "phpMyAdmin", "OTA workflows"],
   },
+  {
+    company: "ShubhChintak Technology",
+    period: "Jun 2023 - Jan 2024",
+    role: "React Native Intern",
+    description:
+      "Worked on the UI layer of a mobile application in React Native, shaping reusable screens and interaction patterns for account and transaction flows.",
+    highlights: ["React Native", "Redux.js", "Mobile UI", "Reusable screens"],
+  },
+];
+
+const contactLinks = [
+  { label: "LINKEDIN", href: linkedInUrl, external: true },
+  { label: "GITHUB", href: "https://github.com/ss6239620", external: true },
+  { label: "EMAIL", href: "mailto:sharveshsingh588@gmail.com" },
 ];
 
 export default function Home() {
@@ -59,6 +114,7 @@ export default function Home() {
         </div>
 
         <div className="hero__stack">
+          <p className="hero__intro">Hi, I&apos;m</p>
           <h1 id="hero-title" className="hero__title" aria-label="Sharvesh Singh">
             <span className="hero__title-line hero__title-line--top">
               SHARVESH
@@ -66,7 +122,7 @@ export default function Home() {
             <span className="hero__title-row">
               <span className="hero__title-side hero__title-side--left">SIN</span>
               <a
-                href="#about"
+                href="/about"
                 className="hero__portrait"
                 aria-label="Read about Sharvesh Singh"
                 data-cursor-label="FIND OUT"
@@ -78,7 +134,7 @@ export default function Home() {
                     alt=""
                     fill
                     priority
-                    sizes="(max-width: 620px) 100vw, 34vw"
+                    sizes="(max-width: 620px) 42vw, 34vw"
                   />
                 </span>
               </a>
@@ -88,27 +144,22 @@ export default function Home() {
 
           <nav className="hero__nav" aria-label="Primary navigation">
             {navLinks.map((link) => (
-              <a key={link.label} href={link.href}>
+              <a
+                key={link.label}
+                href={link.href}
+                target={link.external ? "_blank" : undefined}
+                rel={link.external ? "noreferrer" : undefined}
+              >
                 {link.label}
               </a>
             ))}
           </nav>
         </div>
 
-        <p className="hero__copy">
-          I&apos;m a Next.js developer, crafting effortless web experiences
-          across frontend and product with clean interactions.
-        </p>
-      </section>
-
-      <section id="about" className="section section--intro">
-        <p className="section__eyebrow">ABOUT</p>
-        <div className="section__body">
-          <h2>I build interfaces that feel sharp, calm, and easy to use.</h2>
-          <p>
-            This homepage is set up as a strong first impression for a developer
-            portfolio: cinematic on entry, structured below, and ready for your
-            real project details, resume, and contact links.
+        <div className="hero__bottom">
+          <p className="hero__copy">
+            Backend-leaning full-stack engineer building high-throughput telecom,
+            AI/code intelligence, automation, and CMS products.
           </p>
         </div>
       </section>
@@ -121,32 +172,58 @@ export default function Home() {
             WORK
           </h2>
           <p>
-            Selected placeholders for the projects you can swap in once your case
-            studies are ready.
+            Selected systems from my resume, shaped like case studies: the problem
+            space, the technical surface, and the measurable part that mattered.
           </p>
         </div>
 
         <div className="project-list">
           {projects.map((project) => (
-            <article className="project-card" key={project.title}>
-              <div className="project-card__media" aria-hidden="true">
-                <span />
-              </div>
-              <div className="project-card__content">
-                <p className="project-card__title">{project.title}</p>
-                <div>
-                  <h3>{project.headline}</h3>
-                  <p>{project.description}</p>
+            <article className={`project-card project-card--${project.tone}`} key={project.title}>
+              <a
+                className="project-card__link"
+                href={project.href}
+                target={project.href.startsWith("http") ? "_blank" : undefined}
+                rel={project.href.startsWith("http") ? "noreferrer" : undefined}
+                data-cursor-label={project.cta}
+              >
+                <div className="project-card__media" aria-hidden="true">
+                  <span className="project-card__orb" />
+                  <span className="project-card__grid" />
+                  <span className="project-card__signal" />
                 </div>
-                <div className="project-card__footer">
-                  <div>
-                    {project.meta.map((item) => (
-                      <span key={item}>{item}</span>
-                    ))}
+                <div className="project-card__content">
+                  <div className="project-card__top">
+                    <p className="project-card__title">{project.title}</p>
+                    <div className="project-card__textgroup">
+                      <h3>{project.headline}</h3>
+                      <p>{project.description}</p>
+                    </div>
                   </div>
-                  <a href="#contact">SEE MORE</a>
+                  <div className="project-card__bottom">
+                    <div className="project-card__metrics">
+                      {project.metrics.map((metric) => (
+                        <div className="project-card__stat" key={metric.label}>
+                          <strong>{metric.value}</strong>
+                          <span>{metric.label}</span>
+                        </div>
+                      ))}
+                    </div>
+                    <div className="project-card__tags" aria-label={`${project.title} technologies`}>
+                      {project.tags.map((item) => (
+                        <span key={item}>{item}</span>
+                      ))}
+                    </div>
+                    <span className="project-card__cta">
+                      {project.cta}
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M7 7h10v10" />
+                        <path d="M7 17 17 7" />
+                      </svg>
+                    </span>
+                  </div>
                 </div>
-              </div>
+              </a>
             </article>
           ))}
         </div>
@@ -156,27 +233,83 @@ export default function Home() {
         <h2>EXPERIENCE</h2>
         <div className="timeline">
           {experience.map((item) => (
-            <article className="timeline__item" key={item.role}>
-              <div>
-                <h3>{item.role}</h3>
+            <article className="timeline__item" key={item.company}>
+              <div className="timeline__content">
+                <div className="timeline__heading">
+                  <h3>{item.company}</h3>
+                  <span>{item.period}</span>
+                </div>
+                <p className="timeline__role">{item.role}</p>
                 <p>{item.description}</p>
+                <div className="timeline__chips">
+                  {item.highlights.map((highlight) => (
+                    <span key={highlight}>{highlight}</span>
+                  ))}
+                </div>
               </div>
-              <span>{item.period}</span>
             </article>
           ))}
         </div>
       </section>
 
-      <footer id="contact" className="footer">
-        <p>Available for thoughtful web projects.</p>
-        <div>
-          <a href="mailto:hello@example.com">EMAIL</a>
-          <a href="https://www.linkedin.com" target="_blank" rel="noreferrer">
-            LINKEDIN
-          </a>
-          <a href="https://github.com" target="_blank" rel="noreferrer">
-            GITHUB
-          </a>
+      <section className="section section--closing" aria-label="Education and awards">
+        <article>
+          <p className="section__eyebrow">EDUCATION</p>
+          <h2>B.E. in Computer Science</h2>
+          <p>
+            Vidyavardhini&apos;s College of Engineering and Technology, May 2025.
+            GPA: 9.201 / 10.00.
+          </p>
+        </article>
+        <article>
+          <p className="section__eyebrow">AWARDS</p>
+          <h2>Built under pressure, shipped in public.</h2>
+          <p>
+            Winner of Kriyeta 3.0 at AITR Indore for a healthcare app and 1st
+            runner-up at VCET for a multi-social-media management app.
+          </p>
+        </article>
+      </section>
+
+      <footer id="contact" className="footer" aria-label="Hire Sharvesh">
+        <div className="footer__background" aria-hidden="true" />
+
+        <div className="footer__body">
+          <div className="footer__brand">
+            <nav className="footer__links" aria-label="Social links">
+              {contactLinks.map((link) => (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  target={link.external ? "_blank" : undefined}
+                  rel={link.external ? "noreferrer" : undefined}
+                >
+                  {link.label}
+                </a>
+              ))}
+            </nav>
+            <Image
+              className="footer__wordmark"
+              src="/hire-me.svg"
+              alt="HIRE ME"
+              width={608}
+              height={106}
+            />
+          </div>
+
+          <div className="footer__actions">
+            <a
+              className="footer__button footer__button--solid"
+              href="/sharvesh-resume.pdf"
+              target="_blank"
+              rel="noreferrer"
+            >
+              RESUME
+            </a>
+            <a className="footer__button footer__button--outline" href="/contact">
+              CONTACT ME
+            </a>
+          </div>
         </div>
       </footer>
     </main>

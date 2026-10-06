@@ -1016,6 +1016,10 @@ export default function CursorEffects() {
     };
 
     const handleMouseMove = (event: MouseEvent) => {
+      if (event.clientX <= 0 && event.clientY <= 0) {
+        return;
+      }
+
       updateHeroLight(event);
 
       if (shouldReduceMotion) {
@@ -1074,35 +1078,38 @@ export default function CursorEffects() {
   const cursorHasLabel = labelState.open;
   const cursorSize = cursorHasLabel ? labelWidth : interactive ? 24 : 16;
   const cursorHeight = cursorHasLabel ? 40 : interactive ? 24 : 16;
+  const shouldRenderCursor = visible || interactive || cursorHasLabel;
 
   return (
     <>
-      <FluidCursorLayer enabled={enabled} />
+      <FluidCursorLayer enabled={enabled && visible} />
 
-      <motion.div
-        aria-hidden="true"
-        className="cursor-main"
-        style={{
-          x: springX,
-          y: springY,
-          translateX: "-50%",
-          translateY: "-50%",
-        }}
-        animate={{
-          width: cursorSize,
-          height: cursorHeight,
-          opacity: visible ? 1 : 0,
-        }}
-        transition={{ type: "spring", damping: 30, stiffness: 400, mass: 0.5 }}
-      >
-        <motion.span
-          ref={labelRef}
-          animate={{ opacity: cursorHasLabel ? 1 : 0 }}
-          transition={{ duration: cursorHasLabel ? 0.18 : 0.1 }}
+      {shouldRenderCursor ? (
+        <motion.div
+          aria-hidden="true"
+          className="cursor-main"
+          style={{
+            x: springX,
+            y: springY,
+            translateX: "-50%",
+            translateY: "-50%",
+          }}
+          animate={{
+            width: cursorSize,
+            height: cursorHeight,
+            opacity: visible ? 1 : 0,
+          }}
+          transition={{ type: "spring", damping: 30, stiffness: 400, mass: 0.5 }}
         >
-          {labelState.label}
-        </motion.span>
-      </motion.div>
+          <motion.span
+            ref={labelRef}
+            animate={{ opacity: cursorHasLabel ? 1 : 0 }}
+            transition={{ duration: cursorHasLabel ? 0.18 : 0.1 }}
+          >
+            {labelState.label}
+          </motion.span>
+        </motion.div>
+      ) : null}
     </>
   );
 }

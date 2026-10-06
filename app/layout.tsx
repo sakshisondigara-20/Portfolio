@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Sharvesh Singh | Portfolio",
   description:
-    "A cinematic Next.js portfolio homepage for Sharvesh Singh, focused on polished front-end work.",
+    "Backend-leaning full-stack engineer building high-throughput telecom, AI/code intelligence, automation, and CMS products.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
