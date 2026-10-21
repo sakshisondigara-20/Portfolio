@@ -132,23 +132,26 @@ export default function Home() {
                 href={`/work/${project.slug}`}
                 data-cursor-label={project.cta}
               >
-                <div className="project-card__media" aria-hidden="true">
+                <div className="project-card__media">
                   <Image
                     className="project-card__image"
                     src={project.image}
-                    alt=""
+                    alt={project.imageAlt}
                     fill
-                    sizes="(max-width: 900px) calc(100vw - 2rem), 38vw"
+                    sizes="(max-width: 900px) calc(100vw - 2rem), 32vw"
                   />
-                  <span className="project-card__media-vignette" />
                 </div>
                 <div className="project-card__content">
-                  <div className="project-card__top">
-                    <p className="project-card__title">{project.title}</p>
-                    <div className="project-card__textgroup">
-                      <h3>{project.headline}</h3>
-                      <p>{project.description}</p>
-                    </div>
+                  <h3 className="project-card__name">{project.title}</h3>
+                  <p className="project-card__headline">{project.headline}</p>
+                  <p className="project-card__summary">{project.description}</p>
+                  <div className="project-card__tags" aria-label={`${project.title} technologies`}>
+                    {project.tags.map((item, index) => (
+                      <span className="project-card__tag" key={item}>
+                        {index > 0 ? <span className="project-card__dot" aria-hidden="true" /> : null}
+                        {item}
+                      </span>
+                    ))}
                   </div>
                   <div className="project-card__bottom">
                     <div className="project-card__metrics">
@@ -159,13 +162,8 @@ export default function Home() {
                         </div>
                       ))}
                     </div>
-                    <div className="project-card__tags" aria-label={`${project.title} technologies`}>
-                      {project.tags.map((item) => (
-                        <span key={item}>{item}</span>
-                      ))}
-                    </div>
                     <span className="project-card__cta">
-                      {project.cta}
+                      SEE MORE
                       <svg viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M7 7h10v10" />
                         <path d="M7 17 17 7" />
@@ -191,11 +189,6 @@ export default function Home() {
                 </div>
                 <p className="timeline__role">{item.role}</p>
                 <p>{item.description}</p>
-                <div className="timeline__chips">
-                  {item.highlights.map((highlight) => (
-                    <span key={highlight}>{highlight}</span>
-                  ))}
-                </div>
               </div>
             </article>
           ))}
