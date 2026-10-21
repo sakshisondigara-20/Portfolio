@@ -50,8 +50,6 @@ export default function Home() {
       <section className="hero" aria-labelledby="hero-title" style={heroStyle}>
         <div className="hero__background" aria-hidden="true">
           <span className="hero__grain" />
-          <span className="hero__flare hero__flare--left" />
-          <span className="hero__flare hero__flare--right" />
         </div>
 
         <div className="hero__stack">

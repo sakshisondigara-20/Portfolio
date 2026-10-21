@@ -18,9 +18,6 @@
   --accent: #ff5a23;
   --accent-2: #7ee6d2;
   --accent-3: #ffcc67;
-  --hero-light-alpha: 0.16;
-  --hero-light-x: 84%;
-  --hero-light-y: 88%;
   --hero-background-start-filter: blur(18px);
   --hero-background-end-filter: blur(0);
   --hero-curtain: #000000;
@@ -233,13 +230,6 @@ a {
   content: "";
   z-index: -1;
   background:
-    radial-gradient(
-      ellipse 46% 40% at var(--hero-light-x) var(--hero-light-y),
-      rgba(255, 255, 255, calc(var(--hero-light-alpha) * 0.62)) 0%,
-      rgba(255, 90, 35, calc(var(--hero-light-alpha) * 0.42)) 18%,
-      rgba(126, 230, 210, calc(var(--hero-light-alpha) * 0.36)) 40%,
-      transparent 67%
-    ),
     radial-gradient(ellipse at 50% 12%, rgba(0, 0, 0, 0.98) 0 28%, transparent 60%),
     linear-gradient(180deg, rgba(0, 0, 0, 0.84), transparent 32%, rgba(0, 0, 0, 0.2) 100%),
     radial-gradient(ellipse at 50% 50%, transparent 48%, rgba(0, 0, 0, 0.76) 100%);
@@ -256,44 +246,6 @@ a {
   background-size: 8px 8px;
   mask-image: linear-gradient(180deg, transparent 0%, black 22%, black 100%);
   transform: rotate(1deg);
-}
-
-.hero__flare {
-  position: absolute;
-  left: var(--hero-light-x);
-  top: var(--hero-light-y);
-  z-index: 1;
-  display: block;
-  width: clamp(24rem, 42vw, 54rem);
-  height: clamp(18rem, 34vw, 45rem);
-  border-radius: 999px;
-  background:
-    radial-gradient(
-      ellipse,
-      rgba(255, 255, 255, 0.72) 0%,
-      rgba(126, 230, 210, 0.5) 18%,
-      rgba(255, 90, 35, 0.24) 42%,
-      transparent 72%
-    );
-  filter: blur(24px);
-  mix-blend-mode: screen;
-  opacity: calc(var(--hero-light-alpha) * 0.86);
-  pointer-events: none;
-  transform: translate(-50%, -50%);
-}
-
-.hero__flare--left {
-  width: clamp(14rem, 28vw, 38rem);
-  height: clamp(14rem, 26vw, 36rem);
-  background:
-    radial-gradient(
-      ellipse,
-      rgba(255, 204, 103, 0.66) 0%,
-      rgba(255, 90, 35, 0.38) 30%,
-      transparent 72%
-    );
-  opacity: calc(var(--hero-light-alpha) * 0.55);
-  transform: translate(-72%, -42%);
 }
 
 @media (prefers-color-scheme: light) {
@@ -335,13 +287,6 @@ a {
 
   .hero__background::after {
     background:
-      radial-gradient(
-        ellipse 46% 40% at var(--hero-light-x) var(--hero-light-y),
-        rgba(5, 5, 5, calc(var(--hero-light-alpha) * 0.13)) 0%,
-        rgba(255, 90, 35, calc(var(--hero-light-alpha) * 0.28)) 18%,
-        rgba(126, 230, 210, calc(var(--hero-light-alpha) * 0.32)) 40%,
-        transparent 67%
-      ),
       radial-gradient(ellipse at 50% 12%, rgba(255, 255, 255, 0.94) 0 28%, transparent 60%),
       linear-gradient(180deg, rgba(255, 255, 255, 0.78), transparent 36%, rgba(255, 255, 255, 0.58) 100%),
       radial-gradient(ellipse at 50% 50%, transparent 50%, rgba(255, 255, 255, 0.74) 100%);
@@ -352,15 +297,6 @@ a {
     background-image:
       linear-gradient(rgba(5, 5, 5, 0.08) 1px, transparent 1px),
       linear-gradient(90deg, rgba(5, 5, 5, 0.055) 1px, transparent 1px);
-  }
-
-  .hero__flare {
-    mix-blend-mode: multiply;
-    opacity: calc(var(--hero-light-alpha) * 0.58);
-  }
-
-  .hero__flare--left {
-    opacity: calc(var(--hero-light-alpha) * 0.44);
   }
 }
 

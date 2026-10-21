@@ -20,7 +20,6 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 const LABEL_SELECTOR = "[data-cursor-label], a.project-card__link";
 const FLUID_ZONE_SELECTOR = ".hero, .footer";
-const HERO_ZONE_SELECTOR = ".hero";
 const DEFAULT_LABEL = "View";
 
 const FLUID_CONFIG = {
@@ -966,51 +965,6 @@ export default function CursorEffects() {
       return;
     }
 
-    const root = document.documentElement;
-    let animationFrame = 0;
-    let currentLightX = 84;
-    let currentLightY = 88;
-    let currentLightAlpha = 0.16;
-    let targetLightX = currentLightX;
-    let targetLightY = currentLightY;
-    let targetLightAlpha = currentLightAlpha;
-
-    const renderHeroLight = () => {
-      currentLightX += (targetLightX - currentLightX) * 0.12;
-      currentLightY += (targetLightY - currentLightY) * 0.12;
-      currentLightAlpha += (targetLightAlpha - currentLightAlpha) * 0.1;
-
-      root.style.setProperty("--hero-light-x", `${currentLightX.toFixed(2)}%`);
-      root.style.setProperty("--hero-light-y", `${currentLightY.toFixed(2)}%`);
-      root.style.setProperty(
-        "--hero-light-alpha",
-        currentLightAlpha.toFixed(3),
-      );
-
-      animationFrame = window.requestAnimationFrame(renderHeroLight);
-    };
-
-    const updateHeroLight = (event: MouseEvent, active: boolean) => {
-      if (!active) {
-        targetLightX = 84;
-        targetLightY = 88;
-        targetLightAlpha = 0.16;
-        return;
-      }
-
-      const viewportWidth = Math.max(window.innerWidth, 1);
-      const viewportHeight = Math.max(window.innerHeight, 1);
-      const x = event.clientX / viewportWidth;
-      const y = event.clientY / viewportHeight;
-      const bottomStrength = Math.min(1, Math.max(0, (y - 0.22) / 0.78));
-
-      targetLightX = (1 - x) * 100;
-      targetLightY = Math.max(54, y * 100);
-      targetLightAlpha = 0.12 + bottomStrength * 0.58;
-    };
-
-    animationFrame = window.requestAnimationFrame(renderHeroLight);
-
     const updateHoverState = (eventTarget: EventTarget | null) => {
       if (!(eventTarget instanceof Element)) {
         setFluidActive(false);
@@ -1023,12 +977,10 @@ export default function CursorEffects() {
       const nextFluidActive = Boolean(
         eventTarget.closest(FLUID_ZONE_SELECTOR),
       );
-      const nextHeroActive = Boolean(eventTarget.closest(HERO_ZONE_SELECTOR));
 
       setFluidActive((current) =>
         current === nextFluidActive ? current : nextFluidActive,
       );
-      return nextHeroActive;
     };
 
     const updateLabelState = (eventTarget: EventTarget | null) => {
@@ -1062,9 +1014,8 @@ export default function CursorEffects() {
         return;
       }
 
-      const heroActive = updateHoverState(event.target);
+      updateHoverState(event.target);
       updateLabelState(event.target);
-      updateHeroLight(event, Boolean(heroActive));
 
       if (shouldReduceMotion) {
         mouseX.jump(event.clientX);
@@ -1078,15 +1029,11 @@ export default function CursorEffects() {
     };
 
     const handleMouseOver = (event: MouseEvent) => {
-      const heroActive = updateHoverState(event.target);
+      updateHoverState(event.target);
       updateLabelState(event.target);
-      updateHeroLight(event, Boolean(heroActive));
     };
 
     const handleMouseLeave = () => {
-      targetLightX = 84;
-      targetLightY = 88;
-      targetLightAlpha = 0.16;
       setVisible(false);
       setFluidActive(false);
       setLabelState((current) =>
@@ -1102,10 +1049,6 @@ export default function CursorEffects() {
       window.removeEventListener("mousemove", handleMouseMove);
       window.removeEventListener("mouseover", handleMouseOver);
       document.removeEventListener("mouseleave", handleMouseLeave);
-      window.cancelAnimationFrame(animationFrame);
-      root.style.removeProperty("--hero-light-x");
-      root.style.removeProperty("--hero-light-y");
-      root.style.removeProperty("--hero-light-alpha");
     };
   }, [enabled, mouseX, mouseY, shouldReduceMotion]);
 
