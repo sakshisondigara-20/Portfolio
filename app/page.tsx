@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { activeProfile } from "./content";
+import { FooterReveal } from "./footer-reveal";
 import { projects } from "./work/projects";
 
 type HeroStyle = CSSProperties & {
@@ -22,6 +23,54 @@ type HeroStyle = CSSProperties & {
   "--hero-title-grid-mobile"?: string;
   "--hero-portrait-height-mobile"?: string;
 };
+
+function FooterBody({
+  footer,
+  decorative = false,
+}: {
+  footer: (typeof activeProfile)["footer"];
+  decorative?: boolean;
+}) {
+  return (
+    <div className="footer__body">
+      <div className="footer__brand">
+        <nav className="footer__links" aria-label="Social links">
+          {footer.socialLinks.map((link) => (
+            <a
+              key={link.label}
+              href={link.href}
+              target={link.external ? "_blank" : undefined}
+              rel={link.external ? "noreferrer" : undefined}
+            >
+              {link.label}
+            </a>
+          ))}
+        </nav>
+        <Image
+          className="footer__wordmark"
+          src={footer.wordmark.src}
+          alt={decorative ? "" : footer.wordmark.alt}
+          width={footer.wordmark.width}
+          height={footer.wordmark.height}
+        />
+      </div>
+
+      <div className="footer__actions">
+        {footer.actions.map((action) => (
+          <a
+            className={`footer__button footer__button--${action.variant ?? "outline"}`}
+            href={action.href}
+            key={action.label}
+            target={action.external ? "_blank" : undefined}
+            rel={action.external ? "noreferrer" : undefined}
+          >
+            {action.label}
+          </a>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export default function Home() {
   const profile = activeProfile;
@@ -230,44 +279,9 @@ export default function Home() {
 
       <footer id="contact" className="footer" aria-label={profile.footer.ariaLabel}>
         <div className="footer__background" aria-hidden="true" />
-
-        <div className="footer__body">
-          <div className="footer__brand">
-            <nav className="footer__links" aria-label="Social links">
-              {profile.footer.socialLinks.map((link) => (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  target={link.external ? "_blank" : undefined}
-                  rel={link.external ? "noreferrer" : undefined}
-                >
-                  {link.label}
-                </a>
-              ))}
-            </nav>
-            <Image
-              className="footer__wordmark"
-              src={profile.footer.wordmark.src}
-              alt={profile.footer.wordmark.alt}
-              width={profile.footer.wordmark.width}
-              height={profile.footer.wordmark.height}
-            />
-          </div>
-
-          <div className="footer__actions">
-            {profile.footer.actions.map((action) => (
-              <a
-                className={`footer__button footer__button--${action.variant ?? "outline"}`}
-                href={action.href}
-                key={action.label}
-                target={action.external ? "_blank" : undefined}
-                rel={action.external ? "noreferrer" : undefined}
-              >
-                {action.label}
-              </a>
-            ))}
-          </div>
-        </div>
+        <FooterReveal invert={<FooterBody footer={profile.footer} decorative />}>
+          <FooterBody footer={profile.footer} />
+        </FooterReveal>
       </footer>
     </main>
   );

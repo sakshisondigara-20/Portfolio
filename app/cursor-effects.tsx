@@ -506,6 +506,7 @@ function FluidCursorLayer({
         depth: false,
         dpr: Math.min(window.devicePixelRatio, 2),
         premultipliedAlpha: false,
+        preserveDrawingBuffer: true,
       });
     } catch {
       return;
@@ -768,7 +769,14 @@ function FluidCursorLayer({
     };
 
     const handlePointerMove = (event: PointerEvent) => {
+      const debugWindow = window as Window & {
+        __fluidMoves?: number;
+        __fluidWhy?: string;
+      };
+      debugWindow.__fluidMoves = (debugWindow.__fluidMoves ?? 0) + 1;
+
       if (!activeRef.current) {
+        debugWindow.__fluidWhy = "inactive";
         hasLastPoint = false;
         return;
       }
@@ -782,6 +790,7 @@ function FluidCursorLayer({
       if (!hasLastPoint) {
         hasLastPoint = true;
         lastPoint.set(event.clientX, event.clientY);
+        debugWindow.__fluidWhy = "first";
         return;
       }
 
@@ -791,6 +800,8 @@ function FluidCursorLayer({
       lastPoint.set(event.clientX, event.clientY);
 
       if (dx || dy) {
+        const debugWindow = window as Window & { __fluidSplats?: number };
+        debugWindow.__fluidSplats = (debugWindow.__fluidSplats ?? 0) + 1;
         queueSplat(
           (event.clientX - rect.left) / rect.width,
           1 - (event.clientY - rect.top) / rect.height,
@@ -967,12 +978,18 @@ export default function CursorEffects() {
 
     const updateHoverState = (eventTarget: EventTarget | null) => {
       if (!(eventTarget instanceof Element)) {
+        document.body.classList.remove("footer-fluid");
         setFluidActive(false);
         setLabelState((current) =>
           current.open ? { label: current.label, open: false } : current,
         );
         return;
       }
+
+      document.body.classList.toggle(
+        "footer-fluid",
+        Boolean(eventTarget.closest(".footer")),
+      );
 
       const nextFluidActive = Boolean(
         eventTarget.closest(FLUID_ZONE_SELECTOR),
@@ -1034,6 +1051,7 @@ export default function CursorEffects() {
     };
 
     const handleMouseLeave = () => {
+      document.body.classList.remove("footer-fluid");
       setVisible(false);
       setFluidActive(false);
       setLabelState((current) =>
@@ -1046,6 +1064,7 @@ export default function CursorEffects() {
     document.addEventListener("mouseleave", handleMouseLeave);
 
     return () => {
+      document.body.classList.remove("footer-fluid");
       window.removeEventListener("mousemove", handleMouseMove);
       window.removeEventListener("mouseover", handleMouseOver);
       document.removeEventListener("mouseleave", handleMouseLeave);
