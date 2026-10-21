@@ -17,9 +17,19 @@ export function FooterReveal({
   useEffect(() => {
     const image = new Image();
     image.src = NEGATIVE_SRC;
-
     const mask = document.createElement("canvas");
     let frame = 0;
+    let tick = 0;
+
+    const hideInvert = () => {
+      const invertLayer = invertRef.current;
+
+      if (!invertLayer) {
+        return;
+      }
+
+      invertLayer.style.visibility = "hidden";
+    };
 
     const paint = () => {
       frame = window.requestAnimationFrame(paint);
@@ -49,47 +59,48 @@ export function FooterReveal({
         return;
       }
 
-      const active = document.body.classList.contains("footer-fluid");
-
       context.clearRect(0, 0, width, height);
 
+      const active = document.body.classList.contains("footer-fluid");
+
       if (!active || rect.width < 1 || rect.height < 1) {
-        invertLayer.style.maskImage = "none";
-        invertLayer.style.webkitMaskImage = "none";
+        hideInvert();
         return;
       }
 
       const fluidRect = fluid.getBoundingClientRect();
-      const scaleX = fluid.width / fluidRect.width;
-      const scaleY = fluid.height / fluidRect.height;
-
-      const cover = Math.max(width / image.naturalWidth, height / image.naturalHeight);
-      const coverWidth = image.naturalWidth * cover;
-      const coverHeight = image.naturalHeight * cover;
+      const scaleX = fluid.width / Math.max(fluidRect.width, 1);
+      const scaleY = fluid.height / Math.max(fluidRect.height, 1);
+      const sourceX = (rect.left - fluidRect.left) * scaleX;
+      const sourceY = (rect.top - fluidRect.top) * scaleY;
+      const sourceWidth = rect.width * scaleX;
+      const sourceHeight = rect.height * scaleY;
+      const bandY = image.naturalHeight * 0.6;
+      const bandHeight = image.naturalHeight * 0.25;
 
       context.globalCompositeOperation = "source-over";
       context.drawImage(
         image,
-        (width - coverWidth) / 2,
-        (height - coverHeight) / 2,
-        coverWidth,
-        coverHeight,
-      );
-      context.globalCompositeOperation = "destination-in";
-      context.drawImage(
-        fluid,
-        (rect.left - fluidRect.left) * scaleX,
-        (rect.top - fluidRect.top) * scaleY,
-        rect.width * scaleX,
-        rect.height * scaleY,
+        0,
+        bandY,
+        image.naturalWidth,
+        bandHeight,
         0,
         0,
         width,
         height,
       );
+      context.globalCompositeOperation = "destination-in";
+      context.drawImage(fluid, sourceX, sourceY, sourceWidth, sourceHeight, 0, 0, width, height);
       context.globalCompositeOperation = "source-over";
 
-      const maskWidth = 360;
+      tick += 1;
+
+      if (tick % 2 !== 0) {
+        return;
+      }
+
+      const maskWidth = 160;
       const maskHeight = Math.max(1, Math.round((maskWidth * height) / width));
 
       if (mask.width !== maskWidth || mask.height !== maskHeight) {
@@ -97,16 +108,42 @@ export function FooterReveal({
         mask.height = maskHeight;
       }
 
-      const maskContext = mask.getContext("2d");
+      const maskContext = mask.getContext("2d", { willReadFrequently: true });
 
       if (!maskContext) {
         return;
       }
 
       maskContext.clearRect(0, 0, maskWidth, maskHeight);
-      maskContext.drawImage(canvas, 0, 0, maskWidth, maskHeight);
+      maskContext.drawImage(
+        fluid,
+        sourceX,
+        sourceY,
+        sourceWidth,
+        sourceHeight,
+        0,
+        0,
+        maskWidth,
+        maskHeight,
+      );
 
-      const url = mask.toDataURL("image/png");
+      const pixels = maskContext.getImageData(0, 0, maskWidth, maskHeight).data;
+      let covered = false;
+
+      for (let index = 3; index < pixels.length; index += 32) {
+        if (pixels[index] > 16) {
+          covered = true;
+          break;
+        }
+      }
+
+      if (!covered) {
+        hideInvert();
+        return;
+      }
+
+      const url = mask.toDataURL("image/webp", 0.6);
+      invertLayer.style.visibility = "visible";
       invertLayer.style.maskImage = `url("${url}")`;
       invertLayer.style.webkitMaskImage = `url("${url}")`;
       invertLayer.style.maskSize = "100% 100%";
@@ -114,7 +151,6 @@ export function FooterReveal({
       invertLayer.style.maskRepeat = "no-repeat";
       invertLayer.style.webkitMaskRepeat = "no-repeat";
       invertLayer.style.maskMode = "alpha";
-      invertLayer.style.webkitMaskMode = "alpha";
     };
 
     frame = window.requestAnimationFrame(paint);
