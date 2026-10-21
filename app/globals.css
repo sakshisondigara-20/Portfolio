@@ -542,8 +542,7 @@ a {
 
 .section__body h2,
 .section__heading h2,
-.section--split h2,
-.section--closing h2 {
+.section--split h2 {
   margin: 0;
   font-size: clamp(2.45rem, 6.4vw, 6rem);
   font-weight: 950;
@@ -561,7 +560,6 @@ a {
 .section__heading p,
 .timeline__item p,
 .project-card__textgroup p,
-.section--closing p,
 .skill-group span {
   color: var(--muted);
 }
@@ -863,6 +861,11 @@ a {
   font-size: 1rem;
   letter-spacing: -0.02em;
   line-height: 1.75;
+}
+
+.timeline__item a {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
 }
 
 .timeline__chips {
@@ -1482,26 +1485,6 @@ a {
   transform: translateY(-1px);
 }
 
-.section--closing {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.section--closing article {
-  min-width: 0;
-}
-
-.section--closing h2 {
-  margin-top: 1.2rem;
-  font-size: clamp(2rem, 4vw, 4rem);
-}
-
-.section--closing p:not(.section__eyebrow) {
-  max-width: 42rem;
-  margin: 1rem 0 0;
-  font-size: clamp(1rem, 1.5vw, 1.2rem);
-  line-height: 1.55;
-}
-
 .footer {
   position: relative;
   isolation: isolate;
@@ -1889,8 +1872,7 @@ a {
   }
 
   .section--intro,
-  .section--split,
-  .section--closing {
+  .section--split {
     grid-template-columns: 1fr;
   }
 

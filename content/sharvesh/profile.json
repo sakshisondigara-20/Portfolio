@@ -340,13 +340,48 @@
     "items": [
       {
         "eyebrow": "EDUCATION",
-        "title": "B.E. in Computer Science",
-        "body": "Vidyavardhini's College of Engineering and Technology, May 2025. GPA: 9.201 / 10.00."
+        "entries": [
+          {
+            "title": "B.E. in Computer Science",
+            "detail": "Vidyavardhini's College of Engineering and Technology",
+            "note": "GPA: 9.201 / 10.00.",
+            "period": "Apr 2021 - May 2025",
+            "href": "https://vcet.edu.in/"
+          },
+          {
+            "title": "Higher Secondary Certificate",
+            "detail": "Ramniranjan Jhunjhunwala College of Arts, Science & Commerce",
+            "period": "Jun 2019 - Mar 2021",
+            "href": "https://www.rjcollege.edu.in/"
+          },
+          {
+            "title": "Secondary School Certificate",
+            "detail": "Yogiraj Shree Krishna Vidyalaya",
+            "period": "",
+            "href": "https://www.yogirajvidyalaya.com/"
+          }
+        ]
       },
       {
         "eyebrow": "AWARDS",
-        "title": "Built under pressure, shipped in public.",
-        "body": "Winner of Kriyeta 3.0 at AITR Indore for a healthcare app and 1st runner-up at VCET for a multi-social-media management app."
+        "entries": [
+          {
+            "title": "Kriyeta 3.0",
+            "detail": "Winner at Acropolis Institute of Technology and Research for a healthcare app."
+          },
+          {
+            "title": "Nirman 2025",
+            "detail": "Winner of this 48-hour national hackathon hosted by the Amity School of Engineering & Technology, Amity University Mumbai."
+          },
+          {
+            "title": "Additional hackathons",
+            "detail": "Winner of five more hackathons."
+          },
+          {
+            "title": "VCET",
+            "detail": "1st runner-up for a multi-social-media management app."
+          }
+        ]
       }
     ]
   },

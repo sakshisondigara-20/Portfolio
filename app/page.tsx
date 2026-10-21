@@ -195,15 +195,38 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section section--closing" aria-label={profile.closing.ariaLabel}>
-        {profile.closing.items.map((item) => (
-          <article key={item.eyebrow}>
-            <p className="section__eyebrow">{item.eyebrow}</p>
-            <h2>{item.title}</h2>
-            <p>{item.body}</p>
-          </article>
-        ))}
-      </section>
+      {profile.closing.items.map((item) => (
+        <section
+          key={item.eyebrow}
+          id={item.eyebrow.toLowerCase()}
+          className="section section--split"
+          aria-labelledby={`${item.eyebrow.toLowerCase()}-heading`}
+        >
+          <h2 id={`${item.eyebrow.toLowerCase()}-heading`}>{item.eyebrow}</h2>
+          <div className="timeline">
+            {(item.entries ?? [{ title: item.title ?? "", detail: item.body }]).map((entry) => (
+              <article className="timeline__item" key={entry.title}>
+                <div className="timeline__heading">
+                  <h3>{entry.title}</h3>
+                  {entry.period ? <span>{entry.period}</span> : null}
+                </div>
+                {entry.detail ? (
+                  <p>
+                    {entry.href ? (
+                      <a href={entry.href} target="_blank" rel="noreferrer">
+                        {entry.detail}
+                      </a>
+                    ) : (
+                      entry.detail
+                    )}
+                    {entry.note ? `. ${entry.note}` : null}
+                  </p>
+                ) : null}
+              </article>
+            ))}
+          </div>
+        </section>
+      ))}
 
       <footer id="contact" className="footer" aria-label={profile.footer.ariaLabel}>
         <div className="footer__background" aria-hidden="true" />

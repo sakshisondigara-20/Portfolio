@@ -127,8 +127,15 @@ export type PortfolioProfile = {
     ariaLabel: string;
     items: Array<{
       eyebrow: string;
-      title: string;
-      body: string;
+      title?: string;
+      body?: string;
+      entries?: Array<{
+        title: string;
+        detail?: string;
+        note?: string;
+        period?: string;
+        href?: string;
+      }>;
     }>;
   };
   footer: {
