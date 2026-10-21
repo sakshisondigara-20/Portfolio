@@ -64,7 +64,7 @@
           { "value": "3", "label": "VISUAL DIRECTIONS" }
         ],
         "tags": ["BRANDING", "TYPOGRAPHY", "SOCIAL", "FIGMA"],
-        "cta": "VIEW PROJECT",
+        "cta": "VIEW",
         "links": [
           { "label": "DISCUSS PROJECT", "href": "/contact" }
         ],
@@ -127,7 +127,7 @@
           { "value": "2", "label": "PROTOTYPES" }
         ],
         "tags": ["MOBILE UI", "UX FLOWS", "PROTOTYPE", "FIGMA"],
-        "cta": "VIEW PROJECT",
+        "cta": "VIEW",
         "links": [
           { "label": "DISCUSS PROJECT", "href": "/contact" }
         ],
@@ -190,7 +190,7 @@
           { "value": "1", "label": "SOURCE OF TRUTH" }
         ],
         "tags": ["DESIGN SYSTEM", "COMPONENTS", "TOKENS", "HANDOFF"],
-        "cta": "VIEW PROJECT",
+        "cta": "VIEW",
         "links": [
           { "label": "DISCUSS PROJECT", "href": "/contact" }
         ],
@@ -253,7 +253,7 @@
           { "value": "1", "label": "CLEAR CTA" }
         ],
         "tags": ["WEB DESIGN", "LANDING PAGE", "RESPONSIVE", "CTA"],
-        "cta": "VIEW PROJECT",
+        "cta": "VIEW",
         "links": [
           { "label": "DISCUSS PROJECT", "href": "/contact" }
         ],

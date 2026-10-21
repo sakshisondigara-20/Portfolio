@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { activeProfile } from "../content";
+import { skillIcons } from "../skill-icons";
 
 const { about } = activeProfile;
 
@@ -64,9 +65,23 @@ export default function AboutPage() {
               <article className="skill-group" key={group.title}>
                 <h3>{group.title}</h3>
                 <div>
-                  {group.items.map((item) => (
-                    <span key={item}>{item}</span>
-                  ))}
+                  {group.items.map((item) => {
+                    const icon = skillIcons[item];
+
+                    return (
+                      <span key={item}>
+                        {icon ? (
+                          <svg className="skill-group__logo" viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                              d={icon.path}
+                              fill={icon.hex === "000000" ? "currentColor" : `#${icon.hex}`}
+                            />
+                          </svg>
+                        ) : null}
+                        {item}
+                      </span>
+                    );
+                  })}
                 </div>
               </article>
             ))}

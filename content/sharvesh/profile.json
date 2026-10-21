@@ -65,7 +65,7 @@
           { "value": "6,800", "label": "PEAK REQ/S" }
         ],
         "tags": ["NATS JETSTREAM", "REDIS", "HAPROXY", "CLICKHOUSE", "SMPP"],
-        "cta": "VIEW PROJECT",
+        "cta": "VIEW",
         "links": [
           { "label": "VISIT WEBSITE", "href": "https://www.scale2world.com/", "external": true },
           { "label": "CONTACT ME", "href": "/contact" }
@@ -131,7 +131,7 @@
           { "value": "OPS", "label": "AUTOMATION" }
         ],
         "tags": ["PHP", "PHPMYADMIN", "OTA", "BOOKING", "OPERATIONS"],
-        "cta": "VIEW PROJECT",
+        "cta": "VIEW",
         "links": [
           { "label": "VISIT WEBSITE", "href": "https://pmseasy.in/", "external": true },
           { "label": "CONTACT ME", "href": "/contact" }
@@ -197,7 +197,7 @@
           { "value": "MCP", "label": "AI PROTOCOL" }
         ],
         "tags": ["MCP", "NESTJS", "NX", "QDRANT", "REDIS", "OLLAMA"],
-        "cta": "VIEW PROJECT",
+        "cta": "VIEW",
         "links": [
           { "label": "DISCUSS PROJECT", "href": "/contact" },
           { "label": "VIEW RESUME", "href": "/sharvesh-resume.pdf", "external": true }
@@ -263,7 +263,7 @@
           { "value": "MYSQL", "label": "POOLING" }
         ],
         "tags": ["C++", "EPOLL", "PTHREADS", "MYSQL", "DOCKER"],
-        "cta": "VIEW PROJECT",
+        "cta": "VIEW",
         "links": [
           { "label": "VIEW CODE", "href": "https://github.com/ss6239620/crypt-server", "external": true },
           { "label": "CONTACT ME", "href": "/contact" }

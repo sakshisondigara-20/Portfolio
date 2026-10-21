@@ -1105,6 +1105,12 @@ export default function CursorEffects() {
             animate={{ opacity: cursorHasLabel ? 1 : 0 }}
             transition={{ duration: cursorHasLabel ? 0.18 : 0.1 }}
           >
+            {labelState.label.trim().toLowerCase() === "view" ? (
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 7h10v10" />
+                <path d="M7 17 17 7" />
+              </svg>
+            ) : null}
             {labelState.label}
           </motion.span>
         </motion.div>
