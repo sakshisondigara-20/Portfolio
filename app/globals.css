@@ -31,7 +31,6 @@
   --footer-foreground: #050505;
   --footer-button-fill: #050505;
   --footer-button-fill-text: #ffffff;
-  --footer-background-filter: invert(1);
 }
 
 @media (prefers-color-scheme: light) {
@@ -1462,11 +1461,8 @@ a {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: url("/hero-gradient.webp") center / 100% 100% no-repeat;
-  filter: var(--footer-background-filter);
+  background: #ffffff url("/hero-banner-light.webp") center / cover no-repeat;
   pointer-events: none;
-  transform: scale(1.12);
-  transform-origin: center;
 }
 
 .footer__links,
