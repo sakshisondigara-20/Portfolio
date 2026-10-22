@@ -15,6 +15,7 @@ type HeroStyle = CSSProperties & {
   "--hero-title-right-width"?: string;
   "--hero-portrait-flex"?: string;
   "--hero-portrait-height"?: string;
+  "--hero-portrait-aspect"?: string;
   "--hero-title-font-size-tablet"?: string;
   "--hero-title-row-font-size-tablet"?: string;
   "--hero-title-grid-tablet"?: string;
@@ -85,6 +86,7 @@ export default function Home() {
     "--hero-title-right-width": heroLayout?.titleRightWidth,
     "--hero-portrait-flex": heroLayout?.portraitFlex,
     "--hero-portrait-height": heroLayout?.portraitHeight,
+    "--hero-portrait-aspect": heroLayout?.portraitAspect,
     "--hero-title-font-size-tablet": heroLayout?.tabletTitleFontSize,
     "--hero-title-row-font-size-tablet": heroLayout?.tabletTitleRowFontSize,
     "--hero-title-grid-tablet": heroLayout?.tabletTitleGrid,
@@ -102,7 +104,9 @@ export default function Home() {
         </div>
 
         <div className="hero__stack">
-          <p className="hero__intro">{profile.hero.intro}</p>
+          {profile.hero.intro ? (
+            <p className="hero__intro">{profile.hero.intro}</p>
+          ) : null}
           <h1 id="hero-title" className="hero__title" aria-label={profile.name}>
             <span className="hero__title-mask hero__title-mask--top">
               <span className="hero__title-line hero__title-line--top">
@@ -128,6 +132,11 @@ export default function Home() {
                       fill
                       priority
                       sizes="(max-width: 620px) 42vw, 34vw"
+                      style={
+                        profile.hero.portrait.objectPosition
+                          ? { objectPosition: profile.hero.portrait.objectPosition }
+                          : undefined
+                      }
                     />
                   </span>
                 </a>
@@ -155,6 +164,9 @@ export default function Home() {
         <div className="hero__bottom">
           <div className="hero__copy-mask">
             <p className="hero__copy">{profile.hero.tagline}</p>
+            {profile.hero.focus ? (
+              <p className="hero__focus">{profile.hero.focus}</p>
+            ) : null}
           </div>
         </div>
         <span className="hero__curtain" aria-hidden="true" />
@@ -170,7 +182,14 @@ export default function Home() {
               </span>
             ))}
           </h2>
-          <p>{profile.work.intro}</p>
+          <p>
+            {profile.work.intro.split("\n").map((line, index) => (
+              <span key={line}>
+                {index > 0 ? <br /> : null}
+                {line}
+              </span>
+            ))}
+          </p>
         </div>
 
         <div className="project-list">
@@ -208,6 +227,9 @@ export default function Home() {
                         <div className="project-card__stat" key={metric.label}>
                           <strong>{metric.value}</strong>
                           <span>{metric.label}</span>
+                          {metric.note ? (
+                            <small className="project-card__stat-note">{metric.note}</small>
+                          ) : null}
                         </div>
                       ))}
                     </div>

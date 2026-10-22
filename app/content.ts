@@ -16,11 +16,13 @@ export type ImageRef = {
   alt: string;
   width?: number;
   height?: number;
+  objectPosition?: string;
 };
 
 export type ProjectMetric = {
   value: string;
   label: string;
+  note?: string;
 };
 
 export type ProjectSection = {
@@ -87,6 +89,7 @@ export type HeroLayout = {
   titleRightWidth?: string;
   portraitFlex?: string;
   portraitHeight?: string;
+  portraitAspect?: string;
   tabletTitleFontSize?: string;
   tabletTitleRowFontSize?: string;
   tabletTitleGrid?: string;
@@ -112,6 +115,7 @@ export type PortfolioProfile = {
       right: string;
     };
     tagline: string;
+    focus?: string;
     portrait: ImageRef;
     portraitCursorLabel: string;
     layout?: HeroLayout;
