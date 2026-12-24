@@ -97,7 +97,7 @@ export default function Home() {
   };
 
   return (
-    <main className="portfolio">
+    <main className={`portfolio portfolio--${profile.id}`}>
       <section className="hero" aria-labelledby="hero-title" style={heroStyle}>
         <div className="hero__background" aria-hidden="true">
           <span className="hero__grain" />
@@ -163,7 +163,14 @@ export default function Home() {
 
         <div className="hero__bottom">
           <div className="hero__copy-mask">
-            <p className="hero__copy">{profile.hero.tagline}</p>
+            <p className="hero__copy">
+              {profile.hero.tagline.split("\n").map((line, index) => (
+                <span key={line}>
+                  {index > 0 ? <br /> : null}
+                  {line}
+                </span>
+              ))}
+            </p>
             {profile.hero.focus ? (
               <p className="hero__focus">{profile.hero.focus}</p>
             ) : null}

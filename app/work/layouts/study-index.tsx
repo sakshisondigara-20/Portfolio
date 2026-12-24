@@ -11,33 +11,30 @@ export function StudyIndex({ items }: { items: StudyIndexItem[] }) {
   const [activeId, setActiveId] = useState(items[0]?.id ?? "");
 
   useEffect(() => {
-    const sections = items
-      .map((item) => document.getElementById(item.id))
-      .filter((section): section is HTMLElement => section !== null);
+    const updateActive = () => {
+      const offset = 140;
+      let current = items[0]?.id ?? "";
 
-    if (sections.length === 0) {
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-
-        if (visible?.target.id) {
-          setActiveId(visible.target.id);
+      for (const item of items) {
+        const section = document.getElementById(item.id);
+        if (section && section.getBoundingClientRect().top <= offset) {
+          current = item.id;
         }
-      },
-      {
-        rootMargin: "-18% 0px -62% 0px",
-        threshold: [0.15, 0.4, 0.7],
-      },
-    );
+      }
 
-    sections.forEach((section) => observer.observe(section));
+      setActiveId(current);
+    };
 
-    return () => observer.disconnect();
+    updateActive();
+    window.addEventListener("scroll", updateActive, { passive: true });
+    window.addEventListener("hashchange", updateActive);
+    window.addEventListener("resize", updateActive);
+
+    return () => {
+      window.removeEventListener("scroll", updateActive);
+      window.removeEventListener("hashchange", updateActive);
+      window.removeEventListener("resize", updateActive);
+    };
   }, [items]);
 
   return (
@@ -48,6 +45,7 @@ export function StudyIndex({ items }: { items: StudyIndexItem[] }) {
             <a
               href={`#${item.id}`}
               aria-current={activeId === item.id ? "true" : undefined}
+              onClick={() => setActiveId(item.id)}
             >
               <span>{String(index + 1).padStart(2, "0")}</span>
               {item.label}

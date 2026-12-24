@@ -45,11 +45,11 @@ export default async function WorkProjectPage({ params }: WorkPageProps) {
     notFound();
   }
 
-  if (activeProfile.id === "sakshi") {
-    return <SakshiStudy project={project} />;
-  }
-
   const nextProject = getNextProject(project.slug);
+
+  if (activeProfile.id === "sakshi") {
+    return <SakshiStudy project={project} nextProject={nextProject} />;
+  }
 
   return <SharveshStudy project={project} nextProject={nextProject} />;
 }

@@ -13,7 +13,7 @@
       "left": "S",
       "right": "NDIGARA"
     },
-    "tagline": "I'm a UI/UX designer based in Mumbai, designing thoughtful digital experiences across web and mobile — making complex products feel intuitive, purposeful, and easy to use.",
+    "tagline": "I'm a UI/UX designer based in Mumbai, designing thoughtful digital experiences across web and mobile\nmaking complex products feel intuitive, purposeful, and easy to use.",
     "focus": "Saas  •  CPaaS  •  Pharma  •  E-commerce  •  Beauty",
     "portrait": {
       "src": "/name/sakshi-portrait.png",
@@ -54,10 +54,10 @@
         "title": "GarageOS",
         "detailTitleLines": ["GarageOS"],
         "tone": "operations",
-        "image": "/projects/pms-easy.png",
-        "imageAlt": "GarageOS customer app on a phone",
+        "image": "/projects/garageos.png",
+        "imageAlt": "GarageOS customer app held in a hand",
         "headline": "Designed a connected experience for complex garage operations",
-        "description": "Multi-vendor car service platform designed for garage management systems and customer app. Improving workflows across customer, workshop and owner roles. I translated complex journeys into focused wireframes, responsive interfaces, and interactive prototypes.",
+        "description": "I led the end-to-end UI/UX design for the garage management system and customer app, mapping workflows across customer, workshop and owner roles. I translated those journeys into focused wireframes, responsive interfaces, and interactive prototypes.",
         "summary": "A connected garage operations experience across customer, workshop, and owner roles.",
         "role": "UI/UX Designer",
         "period": "Product design",
@@ -82,7 +82,7 @@
             "title": "Overview",
             "body": [
               "Designed a connected experience for complex garage operations.",
-              "Multi-vendor car service platform designed for garage management systems and customer app. Improving workflows across customer, workshop and owner roles. I translated complex journeys into focused wireframes, responsive interfaces, and interactive prototypes."
+              "I led the end-to-end UI/UX design for the garage management system and customer app, mapping workflows across customer, workshop and owner roles. I translated those journeys into focused wireframes, responsive interfaces, and interactive prototypes."
             ]
           }
         ]
@@ -92,7 +92,7 @@
         "title": "Scalix Enterprises",
         "detailTitleLines": ["Scalix", "Enterprises"],
         "tone": "telecom",
-        "image": "/projects/scale2world.png",
+        "image": "/projects/scalix-enterprises.png",
         "imageAlt": "Scalix Enterprises website on a phone",
         "headline": "Making a complex enterprise offering easier to navigate",
         "description": "A UX-led website redesign focused on information hierarchy, navigation and visual consistency. From wireframes to responsive UI, the experience was structured to make a broad portfolio of products and services easier to navigate and understand.",
@@ -130,10 +130,10 @@
         "title": "Omnichannel Communication Platform",
         "detailTitleLines": ["Omnichannel", "Communication", "Platform"],
         "tone": "intelligence",
-        "image": "/projects/introspect.webp",
-        "imageAlt": "Omnichannel communication platform on a desktop display",
+        "image": "/projects/omnichannel.png",
+        "imageAlt": "Omnichannel communication platform website on a desktop display",
         "headline": "Designed a cohesive product experience and visual identity",
-        "description": "Product design for a CPaaS platform spanning UX research, user flows and interactive prototyping. The project extended across the brand identity, web UI and design system, establishing a set of long-term, clear and consistent experiences across product and brand touchpoints.",
+        "description": "Product design for a CPaaS platform, spanning UX research, user flows and interactive prototyping. The project extended across the brand identity, website and design system, establishing a visual language and connected experience across product and brand touchpoints.",
         "summary": "Product, brand, and design-system work for a CPaaS platform.",
         "role": "UI/UX Designer",
         "period": "Product design",
@@ -158,7 +158,7 @@
             "title": "Overview",
             "body": [
               "Designed a cohesive product experience and visual identity.",
-              "Product design for a CPaaS platform spanning UX research, user flows and interactive prototyping. The project extended across the brand identity, web UI and design system, establishing a set of long-term, clear and consistent experiences across product and brand touchpoints."
+              "Product design for a CPaaS platform, spanning UX research, user flows and interactive prototyping. The project extended across the brand identity, website and design system, establishing a visual language and connected experience across product and brand touchpoints."
             ]
           }
         ]

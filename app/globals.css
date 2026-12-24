@@ -528,6 +528,117 @@ body.footer-fluid .cursor-fluid {
   will-change: filter, opacity, transform;
 }
 
+.portfolio--sakshi .hero__bottom {
+  width: min(62rem, calc(100% - clamp(40px, 8.2vw, 118px)));
+  margin-right: clamp(20px, 4.1vw, 59px);
+  margin-bottom: clamp(2.5rem, 8vh, 4.25rem);
+  margin-left: clamp(20px, 4.1vw, 59px);
+}
+
+.portfolio--sakshi .hero__copy {
+  max-width: 58.5rem;
+  font-size: clamp(0.95rem, 1.25vw, 1.125rem);
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+.portfolio--sakshi .hero__focus {
+  margin-top: 1.35rem;
+}
+
+.portfolio--sakshi .section--work {
+  gap: clamp(2.5rem, 4.5vw, 3.75rem);
+  padding: clamp(4.5rem, 8.5vw, 7.5rem) clamp(1.25rem, 2.8vw, 2.5rem);
+  background: #000000;
+  border-top: 0;
+}
+
+.portfolio--sakshi .section--work .section__heading {
+  align-items: flex-end;
+  gap: clamp(1.5rem, 6vw, 5.5rem);
+}
+
+.portfolio--sakshi .section--work .section__heading h2 {
+  font-size: clamp(2.8rem, 5vw, 4.5rem);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+}
+
+.portfolio--sakshi .section--work .section__heading p {
+  max-width: 36.5rem;
+  color: #ffffff;
+  font-size: clamp(0.95rem, 1.15vw, 1.125rem);
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+.portfolio--sakshi .project-list {
+  gap: clamp(3.5rem, 10.8vw, 9.75rem);
+}
+
+.portfolio--sakshi .project-card {
+  border-color: #121212;
+  background: #0c0c0c;
+  color: #ffffff;
+}
+
+.portfolio--sakshi .project-card__name {
+  font-size: clamp(1.55rem, 2.35vw, 2.15rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  text-transform: none;
+}
+
+.portfolio--sakshi .project-card__headline {
+  margin-top: 1.05rem;
+  font-size: clamp(0.98rem, 1.2vw, 1.125rem);
+  font-weight: 500;
+}
+
+.portfolio--sakshi .project-card__summary {
+  color: #949494;
+}
+
+.portfolio--sakshi .project-card__image,
+.portfolio--sakshi .project-card--telecom .project-card__image {
+  object-position: center;
+}
+
+.portfolio--sakshi .project-card__name,
+.portfolio--sakshi .project-card__headline,
+.portfolio--sakshi .project-card__stat strong {
+  color: #ffffff;
+}
+
+.portfolio--sakshi .project-card__tag,
+.portfolio--sakshi .project-card__stat span {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+@media (prefers-color-scheme: light) {
+  .portfolio--sakshi .section--work {
+    background: #000000;
+    color: #ffffff;
+  }
+
+  .portfolio--sakshi .project-card,
+  .portfolio--sakshi .project-card:hover,
+  .portfolio--sakshi .project-card:focus-within {
+    border-color: #121212;
+    background: #0c0c0c;
+    color: #ffffff;
+  }
+
+  .portfolio--sakshi .project-card__media {
+    background: #0c0c0c;
+  }
+
+  .portfolio--sakshi .project-card__summary {
+    color: #949494;
+  }
+}
+
 .hero__curtain {
   position: absolute;
   inset: 0;
@@ -1980,6 +2091,11 @@ body.footer-fluid .cursor-fluid {
     min-height: 13rem;
   }
 
+  .portfolio--sakshi .project-card__media {
+    min-height: 0;
+    aspect-ratio: 1 / 1;
+  }
+
   .work-detail__body {
     width: 100%;
     margin-left: 0;
@@ -2057,6 +2173,30 @@ body.footer-fluid .cursor-fluid {
 
   .hero__copy {
     max-width: 22rem;
+  }
+
+  .portfolio--sakshi .hero__bottom {
+    width: 100%;
+    margin-right: 0;
+    margin-left: 0;
+  }
+
+  .portfolio--sakshi .hero__copy {
+    max-width: 100%;
+    font-size: clamp(0.92rem, 3.6vw, 1.05rem);
+  }
+
+  .portfolio--sakshi .section--work .section__heading p {
+    max-width: 100%;
+  }
+
+  .portfolio--sakshi .project-card__name {
+    font-size: clamp(1.45rem, 7vw, 1.9rem);
+  }
+
+  .portfolio--sakshi .project-card__media {
+    min-height: 0;
+    aspect-ratio: 1 / 1;
   }
 
   .hero__metrics,
@@ -2209,36 +2349,39 @@ body.footer-fluid .cursor-fluid {
   }
 }
 
+
 .sakshi-study {
   min-height: 100dvh;
-  background: #e8eef8;
-  color: #171a20;
+  background: #e8f0ff;
+  color: #121212;
   color-scheme: light;
 }
 
 .sakshi-study__frame {
-  width: min(1120px, calc(100% - 2.5rem));
+  width: min(1360px, calc(100% - 5rem));
+  max-width: 100%;
   margin: 0 auto;
-  padding: clamp(1.5rem, 3vw, 2.5rem) 0 clamp(4rem, 8vw, 6rem);
+  padding: 2.4rem 0 5.5rem;
 }
 
 .sakshi-study__back {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  border: 1px solid rgba(23, 26, 32, 0.12);
+  gap: 0.35rem;
   border-radius: 999px;
-  padding: 0.4rem 0.75rem 0.4rem 0.6rem;
-  background: rgba(255, 255, 255, 0.72);
-  color: #171a20;
-  font-size: 0.82rem;
-  font-weight: 650;
+  padding: 0.48rem 0.85rem 0.48rem 0.7rem;
+  background: #ffffff;
+  color: #1a1a1a;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   line-height: 1;
+  text-transform: uppercase;
 }
 
 .sakshi-study__back svg {
-  width: 0.9rem;
-  height: 0.9rem;
+  width: 0.85rem;
+  height: 0.85rem;
   fill: none;
   stroke: currentColor;
   stroke-width: 2;
@@ -2248,49 +2391,56 @@ body.footer-fluid .cursor-fluid {
 
 .sakshi-study__back:hover,
 .sakshi-study__back:focus-visible {
-  background: #ffffff;
+  background: #f7f9ff;
 }
 
 .sakshi-study__masthead {
   display: grid;
-  grid-template-columns: minmax(0, 1.6fr) minmax(11rem, 0.7fr);
-  gap: clamp(1.5rem, 4vw, 4rem);
+  grid-template-columns: minmax(0, 1fr) 19.75rem;
+  gap: 2.4rem;
   align-items: start;
-  margin-top: clamp(1.75rem, 4vw, 3rem);
+  margin-top: 2.6rem;
 }
 
 .sakshi-study__eyebrow {
-  margin: 0 0 0.85rem;
-  color: #5d6674;
-  font-size: 0.92rem;
-  font-weight: 550;
+  margin: 0 0 1.15rem;
+  color: #8d95a3;
+  font-size: 0.78rem;
+  font-weight: 650;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
 }
 
 .sakshi-study__masthead h1 {
   margin: 0;
-  max-width: 16ch;
-  font-size: clamp(2.3rem, 4.4vw, 3.7rem);
+  max-width: none;
+  color: #111111;
+  font-size: clamp(2rem, 3.5vw, 3.15rem);
+  font-style: italic;
   font-weight: 750;
   letter-spacing: -0.045em;
-  line-height: 0.98;
+  line-height: 1.05;
 }
 
 .sakshi-study__masthead h1 + p {
   max-width: 62ch;
-  margin: 1.1rem 0 0;
-  color: #3c4450;
-  font-size: 1.02rem;
+  margin: 1.15rem 0 0;
+  color: #3a3d42;
+  font-size: 1.05rem;
+  font-weight: 450;
   line-height: 1.55;
 }
 
 .sakshi-study__masthead dl {
   display: grid;
-  gap: 1.15rem;
-  margin: 0.35rem 0 0;
+  gap: 1.35rem;
+  margin: 0.15rem 0 0;
+  padding-left: 1.6rem;
+  border-left: 1px solid rgba(90, 110, 150, 0.22);
 }
 
 .sakshi-study__masthead dt {
-  color: #7b8492;
+  color: #8b93a2;
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -2299,81 +2449,107 @@ body.footer-fluid .cursor-fluid {
 
 .sakshi-study__masthead dd {
   margin: 0.28rem 0 0;
-  font-size: 0.98rem;
+  color: #1b1d21;
+  font-size: 0.94rem;
   font-weight: 650;
   line-height: 1.35;
 }
 
+.sakshi-study__masthead dd span {
+  display: block;
+}
+
 .sakshi-study__impact {
-  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  margin-top: 3.4rem;
 }
 
 .sakshi-study__impact > p {
-  margin: 0 0 1rem;
-  color: #7b8492;
+  margin: 0 0 0.85rem;
+  color: #8b93a2;
   font-size: 0.72rem;
-  font-weight: 750;
+  font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
 
-.sakshi-study__impact > div,
-.sakshi-study__inline-stats {
+.sakshi-study__impact > div {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1rem;
+  padding: 1.7rem 1.2rem 1.55rem;
+  border: 1px solid #c5d3f0;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.28);
 }
 
-.sakshi-study__inline-stats {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin-top: 1.5rem;
+.sakshi-study__impact > div > p {
+  margin: 0;
+  text-align: center;
 }
 
-.sakshi-study__impact strong,
-.sakshi-study__inline-stats strong {
+.sakshi-study__impact strong {
   display: block;
-  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  color: #141414;
+  font-size: clamp(1.7rem, 2.6vw, 2.35rem);
   font-weight: 700;
   letter-spacing: -0.04em;
   line-height: 1;
 }
 
-.sakshi-study__impact span,
-.sakshi-study__inline-stats span {
+.sakshi-study__impact span {
   display: block;
-  margin-top: 0.4rem;
-  color: #66707d;
+  margin-top: 0.45rem;
+  color: #6d7584;
   font-size: 0.82rem;
 }
 
 .sakshi-study__hero {
-  margin: clamp(1.75rem, 3vw, 2.4rem) 0 0;
+  margin: 1.7rem 0 0;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #050505;
 }
 
 .sakshi-study__hero img {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 22px;
-  background: #0d0f12;
+  aspect-ratio: 1357 / 820;
+  object-fit: cover;
+  object-position: center 42%;
+}
+
+.sakshi-study__hero--photo {
+  display: grid;
+  place-items: center;
+  min-height: 28rem;
+  padding: 2.4rem 1.5rem;
+  background: #12141a;
+}
+
+.sakshi-study__hero--photo img {
+  width: min(100%, 28rem);
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 18px;
 }
 
 .sakshi-study__layout {
   display: grid;
-  grid-template-columns: 11.5rem minmax(0, 1fr);
-  gap: clamp(1.5rem, 4vw, 3.5rem);
+  grid-template-columns: 15.5rem minmax(0, 1fr);
+  gap: 3.2rem;
   align-items: start;
-  margin-top: clamp(2.5rem, 5vw, 4rem);
+  margin-top: 2.4rem;
 }
 
 .sakshi-study__index {
   position: sticky;
-  top: 1.5rem;
+  top: 1.6rem;
 }
 
 .sakshi-study__index ol {
   display: grid;
-  gap: 0.55rem;
+  gap: 0.85rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -2382,8 +2558,8 @@ body.footer-fluid .cursor-fluid {
 .sakshi-study__index a {
   display: flex;
   gap: 0.55rem;
-  color: #8b94a3;
-  font-size: 0.84rem;
+  color: #9aa3b2;
+  font-size: 0.92rem;
   line-height: 1.3;
 }
 
@@ -2393,49 +2569,51 @@ body.footer-fluid .cursor-fluid {
 }
 
 .sakshi-study__index a[aria-current="true"] {
-  color: #171a20;
-  font-weight: 700;
+  color: #2f6fed;
+  font-weight: 650;
 }
 
 .sakshi-study__sections {
   display: grid;
-  gap: clamp(2.75rem, 5vw, 4rem);
+  gap: 3.6rem;
 }
 
 .sakshi-study__sections section {
-  scroll-margin-top: 1.5rem;
+  scroll-margin-top: 1.6rem;
 }
 
 .sakshi-study__sections section > p:first-child {
   margin: 0;
-  color: #7b8492;
-  font-size: 0.72rem;
-  font-weight: 750;
-  letter-spacing: 0.14em;
+  color: #3d78e8;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .sakshi-study__sections h2 {
-  max-width: 22ch;
-  margin: 0.7rem 0 0;
-  font-size: clamp(1.55rem, 2.5vw, 2.15rem);
-  font-weight: 680;
-  letter-spacing: -0.035em;
-  line-height: 1.15;
+  max-width: none;
+  margin: 0.85rem 0 0;
+  color: #161616;
+  font-size: clamp(1.35rem, 1.85vw, 1.62rem);
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
 }
 
-.sakshi-study__sections h2 + p {
-  max-width: 68ch;
-  margin: 0.9rem 0 0;
-  color: #3c4450;
-  font-size: 1.02rem;
+.sakshi-study__sections h2 + p,
+.sakshi-study__sections section > p:not(:first-child) {
+  max-width: 72ch;
+  margin: 0.95rem 0 0;
+  color: #4a5160;
+  font-size: 1rem;
   line-height: 1.6;
 }
 
 .sakshi-study__cards {
   display: grid;
-  gap: 0.85rem;
-  margin-top: 1.35rem;
+  gap: 1rem;
+  margin-top: 1.5rem;
 }
 
 .sakshi-study__cards--2 {
@@ -2447,30 +2625,310 @@ body.footer-fluid .cursor-fluid {
 }
 
 .sakshi-study__cards article {
-  border-radius: 18px;
+  border: 1px solid #cfd9f3;
+  border-radius: 14px;
   padding: 1.15rem 1.15rem 1.25rem;
-  background: rgba(255, 255, 255, 0.72);
+  background: #eff4ff;
 }
 
 .sakshi-study__cards h3 {
   margin: 0;
+  color: #1a1a1a;
   font-size: 1rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-weight: 650;
 }
 
 .sakshi-study__cards p {
-  margin: 0.45rem 0 0;
-  color: #4a5360;
+  margin: 0.55rem 0 0;
+  color: #5c6472;
   font-size: 0.92rem;
   line-height: 1.5;
 }
 
-.sakshi-study__mark {
-  margin: clamp(3.5rem, 7vw, 5.5rem) 0 0;
-  font-size: clamp(2rem, 4vw, 3rem);
-  font-weight: 750;
+.sakshi-study__kicker {
+  margin: 0 0 0.45rem !important;
+  color: #3d78e8 !important;
+  font-size: 0.72rem !important;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sakshi-study__cards strong {
+  display: block;
+  margin-bottom: 0.2rem;
+  color: #1a1a1a;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.sakshi-study__subhead {
+  margin: 1.8rem 0 0;
+  color: #1a1a1a;
+  font-size: 1.05rem;
+  font-weight: 650;
+}
+
+.sakshi-study__note {
+  max-width: 72ch;
+  margin: 1rem 0 0;
+  color: #4a5160;
+  font-size: 0.98rem;
+  line-height: 1.6;
+}
+
+.sakshi-study__decisions {
+  display: grid;
+  margin: 1.15rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sakshi-study__decisions li {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.4rem;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid #c9d6f2;
+}
+
+.sakshi-study__decisions li:first-child {
+  border-top: 1px solid #c9d6f2;
+}
+
+.sakshi-study__decisions p {
+  margin: 0;
+  color: #3a3d42;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.sakshi-study__decisions span {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: #8b93a2;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sakshi-study__decisions li p:last-child {
+  color: #1a1a1a;
+  font-weight: 650;
+}
+
+.sakshi-study__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1.35rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sakshi-study__pills li {
+  border-radius: 999px;
+  padding: 0.42rem 0.85rem;
+  background: #ffffff;
+  color: #2f6fed;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.sakshi-study__diagram {
+  margin-top: 1.5rem;
+  padding: 1.35rem 1.2rem 1.45rem;
+  border: 1px solid #cfd9f3;
+  border-radius: 16px;
+  background: #eff4ff;
+}
+
+.sakshi-study__diagram > p {
+  margin: 0 0 1rem;
+  color: #6d7584;
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+.sakshi-study__ia {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sakshi-study__ia li {
+  padding: 0.2rem 0.35rem;
+  text-align: center;
+}
+
+.sakshi-study__ia span,
+.sakshi-study__flows > li > span {
+  color: #8b93a2;
+  font-size: 0.78rem;
+  font-weight: 650;
+}
+
+.sakshi-study__ia strong {
+  display: block;
+  margin-top: 0.55rem;
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+.sakshi-study__ia p {
+  margin: 0.4rem 0 0;
+  color: #5c6472;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.sakshi-study__flows {
+  display: grid;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sakshi-study__flows li {
+  display: grid;
+  grid-template-columns: 2.6rem minmax(0, 1fr);
+  gap: 0.8rem;
+  padding: 1.15rem 0;
+  border-bottom: 1px solid #c9d6f2;
+}
+
+.sakshi-study__flows li:first-child {
+  border-top: 1px solid #c9d6f2;
+}
+
+.sakshi-study__flows h3 {
+  margin: 0;
+  color: #1a1a1a;
+  font-size: 1.02rem;
+  font-weight: 650;
+}
+
+.sakshi-study__flows p {
+  margin: 0.35rem 0 0;
+  color: #5c6472;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.sakshi-study__slots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.sakshi-study__slot {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 0.7rem;
+  min-height: 9.5rem;
+  margin: 1.5rem 0 0;
+  border: 1px solid #cfd9f3;
+  border-radius: 14px;
+  background: #eff4ff;
+}
+
+.sakshi-study__slots .sakshi-study__slot {
+  margin: 0;
+}
+
+.sakshi-study__slot--wide {
+  min-height: 11rem;
+}
+
+.sakshi-study__slot span {
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 3px;
+  background:
+    linear-gradient(#2f6fed, #2f6fed) 50% 62% / 0.42rem 0.28rem no-repeat,
+    #d7e4ff;
+  box-shadow: inset 0 0 0 1.5px #2f6fed;
+}
+
+.sakshi-study__slot figcaption {
+  color: #6d7584;
+  font-size: 0.88rem;
+}
+
+.sakshi-study__media {
+  margin: 1.5rem 0 0;
+  overflow: hidden;
+  border: 1px solid #cfd9f3;
+  border-radius: 16px;
+  background: #050505;
+}
+
+.sakshi-study__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.sakshi-study__media--site {
+  background: #ffffff;
+}
+
+.sakshi-study__media--photo {
+  display: grid;
+  place-items: center;
+  padding: 1.6rem;
+  background: #12141a;
+}
+
+.sakshi-study__media--photo img {
+  width: min(100%, 26rem);
+  border-radius: 16px;
+}
+
+.sakshi-study__next {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 4.2rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid #c9d6f2;
+  color: inherit;
+}
+
+.sakshi-study__next small {
+  display: block;
+  margin-bottom: 0.4rem;
+  color: #8b93a2;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.sakshi-study__next span {
+  color: #161616;
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 650;
   letter-spacing: -0.04em;
+}
+
+.sakshi-study__next svg {
+  width: 1.7rem;
+  height: 1.7rem;
+  fill: none;
+  stroke: #8b93a2;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .sakshi-study__soon {
@@ -2482,7 +2940,7 @@ body.footer-fluid .cursor-fluid {
 
 .sakshi-study__soon p:first-child {
   margin: 0;
-  color: #7b8492;
+  color: #8b93a2;
   font-size: 0.75rem;
   font-weight: 750;
   letter-spacing: 0.16em;
@@ -2504,32 +2962,69 @@ body.footer-fluid .cursor-fluid {
   font-weight: 600;
 }
 
-@media (max-width: 860px) {
+@media (max-width: 980px) {
+  .sakshi-study__frame {
+    width: min(1360px, calc(100% - 2.5rem));
+  }
+
   .sakshi-study__masthead,
   .sakshi-study__layout,
-  .sakshi-study__impact > div,
-  .sakshi-study__inline-stats,
   .sakshi-study__cards--2,
-  .sakshi-study__cards--3 {
+  .sakshi-study__cards--3,
+  .sakshi-study__ia,
+  .sakshi-study__slots,
+  .sakshi-study__decisions li {
     grid-template-columns: 1fr;
+  }
+
+  .sakshi-study__masthead {
+    gap: 1.6rem;
+  }
+
+  .sakshi-study__masthead dl {
+    padding-left: 0;
+    border-left: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .sakshi-study__impact > div {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .sakshi-study__layout > * {
+    min-width: 0;
+  }
+
   .sakshi-study__index {
     position: static;
+    max-width: 100%;
   }
 
   .sakshi-study__index ol {
     display: flex;
     gap: 0.85rem 1.1rem;
+    max-width: 100%;
     overflow-x: auto;
     padding-bottom: 0.35rem;
   }
 
   .sakshi-study__index a {
     white-space: nowrap;
+  }
+
+  .sakshi-study__hero img {
+    aspect-ratio: 1024 / 705;
+    object-fit: contain;
+  }
+
+  .sakshi-study__hero--photo {
+    min-height: 0;
+    padding: 1.4rem 1rem;
+  }
+
+  .sakshi-study__hero--photo img {
+    width: min(100%, 22rem);
+    aspect-ratio: 1;
+    object-fit: cover;
   }
 }
